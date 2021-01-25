@@ -161,7 +161,7 @@ func Set1000(cabinetName string) {
 	retCommand := "34 "
 	retCommand += shelf + " "
 	retCommand += box + " "
-	retCommand += "31" + hexAddPreZeroRerverse(intToHexString(500), 4) + " 00 00 00 00 00"
+	retCommand += "31" + hexAddPreZeroRerverse(intToHexString(1000), 4) + " 00 00 00 00 00"
 	retCommand = buildWholeCmd(retCommand)
 	//
 

@@ -61,6 +61,10 @@ func GetSmartStorageCurrentOrder(id uint) (err error, smartStorageCurrentOrder m
 	err = global.GVA_DB.Where("id = ?", id).First(&smartStorageCurrentOrder).Error
 	return
 }
+func GetSmartStorageCurrentOrderByUserID(userID uint) (err error, smartStorageCurrentOrder model.SmartStorageCurrentOrder) {
+	err = global.GVA_DB.Where("user_id = ?", userID).First(&smartStorageCurrentOrder).Error
+	return
+}
 
 // @title    GetSmartStorageCurrentOrderInfoList
 // @description   get SmartStorageCurrentOrder list by pagination, 分页获取用户列表

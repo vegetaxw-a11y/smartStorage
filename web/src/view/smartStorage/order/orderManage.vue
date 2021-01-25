@@ -62,7 +62,6 @@
                          type="primary">确定</el-button>
             </div>
             <el-button slot="reference"
-                       :disabled="scope.row.orderStatus!='401'"
                        size="mini"
                        type="danger">强制放行</el-button>
           </el-popover>

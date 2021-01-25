@@ -64,40 +64,7 @@
       <el-table-column label="预定数"
                        prop="orderNumber"></el-table-column>
 
-      <!--el-table-column label="按钮组">
-        <template slot-scope="scope">
-          <el-button @click="updateSmartStorageCurrentOrder(scope.row)"
-                     size="small"
-                     type="primary">变更</el-button>
-          <el-popover placement="top"
-                      width="160"
-                      v-model="scope.row.visible">
-            <p>确定要删除吗？</p>
-            <div style="text-align: right; margin: 0">
-              <el-button size="mini"
-                         type="text"
-                         @click="scope.row.visible = false">取消</el-button>
-              <el-button type="primary"
-                         size="mini"
-                         @click="deleteSmartStorageCurrentOrder(scope.row)">确定</el-button>
-            </div>
-            <el-button type="danger"
-                       icon="el-icon-delete"
-                       size="mini"
-                       slot="reference">删除</el-button>
-          </el-popover>
-        </template>
-      </el-table-column-->
     </el-table>
-
-    <!-- <el-pagination :current-page="page"
-                   :page-size="pageSize"
-                   :page-sizes="[10, 30, 50, 100]"
-                   :style="{float:'right',padding:'20px'}"
-                   :total="total"
-                   @current-change="handleCurrentChange"
-                   @size-change="handleSizeChange"
-                   layout="total, sizes, prev, pager, next, jumper"></el-pagination> -->
 
     <el-dialog :before-close="closeDialog"
                :visible.sync="dialogFormVisible"

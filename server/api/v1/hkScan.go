@@ -23,7 +23,9 @@ import (
 func CreateHkScan(c *gin.Context) {
 	var hkScan model.HkScan
 	_ = c.ShouldBindJSON(&hkScan)
-	if hkScan.ScanStatus == "MINOR_FACE_VERIFY_PASS" {
+	sysStatus := service.GetSystemStatus()
+	if hkScan.ScanStatus == "MINOR_FACE_VERIFY_PASS" && sysStatus == 1 {
+		service.SetSystemStatus(10)
 		comlogic.EnterScanFaceID(hkScan.ScanId)
 	}
 	err := service.CreateHkScan(hkScan)

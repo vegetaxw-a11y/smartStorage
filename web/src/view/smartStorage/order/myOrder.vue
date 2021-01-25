@@ -1,5 +1,6 @@
 <template>
   <div>
+    <ssss></ssss>
     <el-row>
       <el-col :span="24">货物低报警</el-col>
     </el-row>
@@ -105,9 +106,13 @@ import {
 import { getLowNumberProductList } from '@/api/smartStorageProduct'
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
+import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatus'
 export default {
   name: 'orderManage',
   mixins: [infoList],
+  components: {
+    ssss: smartStorageSystemStatus,
+  },
   data() {
     return {
       listApi: getMyOrderList,

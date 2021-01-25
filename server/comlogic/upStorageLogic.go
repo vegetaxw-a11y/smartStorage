@@ -139,6 +139,8 @@ func getBoxNumFromCommand(boxNumStr string, command []string) (proNum int) {
 
 //checkPassWeight 用户出门检查货物数量
 func checkPassWeight(com string, command []string) {
+	service.SetSystemComments("货物校验中")
+	service.SetSystemStatus(5)
 	status := getCmdStatus(command)
 	shelf, _ := getCabinetAttr(command)
 	shelfNum, _ := strconv.Atoi(shelf)
@@ -148,7 +150,8 @@ func checkPassWeight(com string, command []string) {
 	} else if status == "35" {
 		UpdateAllProd("04", shelfNum)
 		return
-	} else if status != "5a" {
+	} else if status != "5a" && status != "31" {
+		UpdateAllProd("04", shelfNum)
 		return
 	}
 
@@ -192,15 +195,16 @@ func checkPassWeight(com string, command []string) {
 
 			if sso.OrderNumber+value != productOld[key] {
 				_, ssp := service.GetSmartStorageProductByProductId(key)
-				Comments += ssp.ProductName + " 数量异常\r\n"
+				Comments += ssp.ProductName + " 数量异常，系统重载中，请不要移动物品\r\n"
 				canPass = false
 			}
 
 		}
+
 		if canPass {
-			service.SetSystemComments(Comments)
+			service.SetSystemComments("门已打开")
 			openDoor(0)
-			time.Sleep(time.Second * 5)
+			time.Sleep(time.Second * 25)
 			closeDoor(0)
 			updateStorageByPassWeight(sspws)
 			updateOrderStatusByOrderId(sspws[0].OrderId)
@@ -208,8 +212,10 @@ func checkPassWeight(com string, command []string) {
 			service.TruncateSmartStorageCurrentOrder()
 			service.TruncateSmartStoragePassWeight()
 			service.SetSystemStatus(1)
+			service.SetSystemComments("")
 		} else {
 			service.SetSystemComments(Comments)
+			service.SetSystemStatus(5)
 			UpdateAllProd("04", shelfNum)
 			//allShelfSendInit()
 		}

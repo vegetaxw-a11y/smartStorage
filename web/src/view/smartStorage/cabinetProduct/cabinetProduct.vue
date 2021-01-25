@@ -1,8 +1,11 @@
 <template>
   <div>
+    <ssss></ssss>
     <div class="search-term">
       <el-form :inline="true"
-               :model="searchInfo"
+               :model="shelf"
+               ref="shelf"
+               :rules="shelfRules"
                class="demo-form-inline">
         <el-form-item>
           <el-button @click="onSubmit"
@@ -31,23 +34,28 @@
                        type="danger">批量删除</el-button>
           </el-popover>
         </el-form-item>
-        <el-form-item>
-          选择更新货柜
+        <el-form-item label="选择更新货柜"
+                      prop="shelfID">
+
           <el-select v-model="shelf.shelfID"
                      placeholder="选择更新货柜号">
-            <el-option value=1></el-option>
-            <el-option value=2></el-option>
-            <el-option value=3></el-option>
-            <el-option value=4></el-option>
+            <el-option value=1
+                       label="货柜1"></el-option>
+            <el-option value=2
+                       label="货柜2"></el-option>
+            <el-option value=3
+                       label="货柜3"></el-option>
+            <el-option value=4
+                       label="货柜4"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
           <el-button @click="updatePrepare"
-                     type="primary">全部预备更新</el-button>
+                     type="primary">货柜预备更新(重要)</el-button>
         </el-form-item>
         <el-form-item>
           <el-button @click="updateAll"
-                     type="primary">全部更新</el-button>
+                     type="primary">货柜更新(重要)</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -123,7 +131,7 @@
 
     <el-dialog :before-close="closeDialog"
                :visible.sync="dialogFormVisible"
-               title="弹窗操作">
+               title="配置货柜物品">
       <el-form ref="elForm"
                :model="formData"
                :rules="rules"
@@ -138,8 +146,7 @@
             <el-option v-for="(item, index) in cabinetIdOptions"
                        :key="index"
                        :label="item.label"
-                       :value="item.value"
-                       :disabled="item.disabled"></el-option>
+                       :value="item.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="货品"
@@ -151,15 +158,14 @@
             <el-option v-for="(item, index) in productIdOptions"
                        :key="index"
                        :label="item.label"
-                       :value="item.value"
-                       :disabled="item.disabled"></el-option>
+                       :value="item.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="单个重量(g)"
                       prop="weight">
           <el-input-number v-model="formData.weight"
                            placeholder="单个重量(g)"
-                           disabled="1"
+                           :disabled=true
                            :min="0"
                            :precision='3'></el-input-number>
         </el-form-item>
@@ -170,10 +176,16 @@
                            placeholder="总数量"></el-input-number>
         </el-form-item>
       </el-form>
+      <el-row>
+        <el-button type="danger"
+                   @click="enterDialog(0)">归零</el-button>
+        <el-button type="danger"
+                   @click="enterDialog(1000)">1KG校准</el-button>
+      </el-row>
       <div class="dialog-footer"
            slot="footer">
         <el-button @click="closeDialog">取 消</el-button>
-        <el-button @click="enterDialog"
+        <el-button @click="enterDialog(-1)"
                    type="primary">确 定</el-button>
       </div>
     </el-dialog>
@@ -195,10 +207,14 @@ import {
 } from '@/api/cabinetProduct' //  此处请自行替换地址
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
+import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatus'
 
 export default {
   name: 'CabinetProduct',
   mixins: [infoList],
+  components: {
+    ssss: smartStorageSystemStatus,
+  },
   data() {
     return {
       listApi: getCabinetProductList,
@@ -214,8 +230,16 @@ export default {
         productNumber: null,
       },
       shelf: {
-        shelfID: 1,
         action: 1,
+      },
+      shelfRules: {
+        shelfID: [
+          {
+            required: true,
+            message: '请选择货柜',
+            trigger: 'change',
+          },
+        ],
       },
       rules: {
         cabinetId: [
@@ -270,13 +294,26 @@ export default {
     },
     updateAll() {
       //this.page = 1
-      this.shelf.action = 2
-      this.updateShelf(this.shelf)
+      this.$refs['shelf'].validate((valid) => {
+        if (!valid) {
+          return
+        } else {
+          this.shelf.action = 2
+          this.updateShelf(this.shelf)
+        }
+      })
     },
     updatePrepare() {
       //this.page = 1
-      this.shelf.action = 1
-      this.prepareShelf(this.shelf)
+      this.$refs['shelf'].validate((valid) => {
+        if (!valid) {
+          return
+        } else {
+          this.shelf.action = 1
+
+          this.prepareShelf(this.shelf)
+        }
+      })
     },
     handleSelectionChange(val) {
       this.multipleSelection = val
@@ -342,14 +379,18 @@ export default {
         })
       }
     },
-    async enterDialog() {
+    async enterDialog(productNumber) {
       let valid2
       await this.$refs['elForm'].validate((valid) => {
         valid2 = valid
         if (!valid) return
       })
       if (valid2) {
-        this.formData.weight = this.formData.weight
+        if (productNumber == 0) {
+          this.formData.productNumber = 0
+        } else if (productNumber == 1000) {
+          this.formData.productNumber = 1000
+        }
         let res
         switch (this.type) {
           case 'create':

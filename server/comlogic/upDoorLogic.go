@@ -9,16 +9,31 @@ import (
 
 //EnterScanFaceID 进门扫脸
 func EnterScanFaceID(scanID string) {
-	if service.GetSystemStatus() != 1 {
+	err, user := service.GetUserByScanID(scanID)
+	if err != nil {
+		service.SetSystemStatus(1)
 		return
 	}
-	_, _, total := service.GetSmartStorageCurrentOrderInfoAllList()
-	if total > 0 {
+	err, _ = service.GetSmartStorageOrderByUserId(user.ID)
+	if err != nil {
+		service.SetSystemStatus(1)
 		return
 	}
 
-	_, user := service.GetUserByScanID(scanID)
-
+	err, _ = service.GetSmartStorageCurrentOrderByUserID(user.ID)
+	if err != nil {
+		service.SetSystemStatus(1)
+		return
+	}
+	err, _ = service.GetSmartStoragePassWeightFirst()
+	if err != nil {
+		service.SetSystemStatus(1)
+		return
+	}
+	sysStatus := service.GetSystemStatus()
+	if sysStatus == 10 {
+		service.SetSystemStatus(6)
+	}
 	_, ssos := service.GetSmartStorageOrderListByUserIdStatus(user.ID, 0)
 	_, sspw := service.GetSmartStoragePassWeightFirst()
 	shelflist := make(map[string]bool)
@@ -73,6 +88,7 @@ func EnterScanFaceID(scanID string) {
 
 }
 func allShelfSendInit() {
+	service.SetSystemStatus(5)
 	_, sscps, _ := service.GetAllCabinetProductList()
 	shelflist := make(map[string]bool)
 	for _, sscp := range sscps {
@@ -89,5 +105,9 @@ func allShelfSendInit() {
 
 //UpExitDoor 出门指令
 func UpExitDoor() {
-	allShelfSendInit()
+	status := service.GetSystemStatus()
+	if status == 3 {
+		allShelfSendInit()
+	}
+
 }

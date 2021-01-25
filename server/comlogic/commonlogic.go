@@ -80,6 +80,9 @@ func CmdRoute(com string, upcmd string) {
 			if command[len(command)-9] == "03" {
 				checkPassWeight(com, command)
 			}
+			if command[len(command)-9] == "04" {
+				checkPassWeight(com, command)
+			}
 		}
 		break
 	case "door":

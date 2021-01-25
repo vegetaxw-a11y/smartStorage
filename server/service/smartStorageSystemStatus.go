@@ -62,27 +62,27 @@ func GetSmartStorageSystemStatus(id uint) (err error, ssss model.SmartStorageSys
 	return
 }
 
-//SetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态
+//SetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态 5:出门理货中
 func SetSystemComments(Comments string) {
 	_, ssss := GetSmartStorageSystemStatus(1)
 	ssss.Comments = Comments
 	UpdateSmartStorageSystemStatus(&ssss)
 }
 
-//GetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态
+//GetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态 5:出门理货中
 func GetSystemComments() string {
 	_, ssss := GetSmartStorageSystemStatus(1)
 	return ssss.Comments
 }
 
-//SetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态
+//SetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态 5:出门理货中
 func SetSystemStatus(status int) {
 	_, ssss := GetSmartStorageSystemStatus(1)
 	ssss.SystemStatus = status
 	UpdateSmartStorageSystemStatus(&ssss)
 }
 
-//GetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态
+//GetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态 5:出门理货中
 func GetSystemStatus() int {
 	_, ssss := GetSmartStorageSystemStatus(1)
 	return ssss.SystemStatus
