@@ -5,77 +5,87 @@ import (
 	"gin-vue-admin/service"
 	"strconv"
 	"strings"
+	"time"
 )
 
 //EnterScanFaceID 进门扫脸
 func EnterScanFaceID(scanID string) {
-	err, user := service.GetUserByScanID(scanID)
-	if err != nil {
-		service.SetSystemStatus(1)
-		return
-	}
-	err, _ = service.GetSmartStorageOrderByUserId(user.ID)
-	if err != nil {
-		service.SetSystemStatus(1)
-		return
-	}
 
-	err, _ = service.GetSmartStorageCurrentOrderByUserID(user.ID)
-	if err != nil {
-		service.SetSystemStatus(1)
-		return
-	}
-	err, _ = service.GetSmartStoragePassWeightFirst()
-	if err != nil {
-		service.SetSystemStatus(1)
-		return
+	err, user := service.GetUserByScanID(scanID)
+	//管理员刷脸
+	if user.AuthorityId == "1" {
+		//debug
+		// service.SetSystemStatus(201)
+		// openDoor(0)
+		//
+		//
+		// return
+
 	}
 	sysStatus := service.GetSystemStatus()
-	if sysStatus == 10 {
-		service.SetSystemStatus(6)
-	}
-	_, ssos := service.GetSmartStorageOrderListByUserIdStatus(user.ID, 0)
-	_, sspw := service.GetSmartStoragePassWeightFirst()
-	shelflist := make(map[string]bool)
-	//判断是否有数据在passweight中
-	if sspw.OrderId != "" {
-		if sspw.OrderId == ssos[0].OrderId {
-			_, sspws, _ := service.GetSmartStoragePassWeightStatusList(0)
-			for _, sspw := range sspws {
-				_, ssc := service.GetSmartStorageCabinetByCabinetID(sspw.CabinetId)
-				shelf := strings.Split(ssc.CabinetName, "-")[1]
-				if _, ok := shelflist[shelf]; !ok {
-					shelflist[shelf] = true
-					shelfNum, _ := strconv.Atoi(shelf)
-					UpdateAllProd("02", shelfNum)
+	if sysStatus == 101 {
+		service.SetSystemStatus(301)
+		//没有该用户
+		if err != nil {
+			service.SetSystemStatus(101)
+			return
+		}
+		//该用户没批准订单
+		err, _ = service.GetPermitSmartStorageOrderByUserId(user.ID)
+		if err != nil {
+			service.SetSystemStatus(101)
+			return
+		}
+		//其他用户取货中
+		err, _ = service.GetSmartStorageCurrentOrderByNotUserID(user.ID)
+		if err == nil {
+			return
+		}
+
+		if sysStatus == 301 {
+			service.SetSystemStatus(302)
+			_, ssos := service.GetSmartStorageOrderListByUserIdStatus(user.ID, 0)
+
+			//创建CurrentOrder
+			for _, ssoEach := range ssos {
+				_, ssp := service.GetSmartStorageProductByProductId(ssoEach.ProductId)
+				_, sscps := service.GetCabinetProductListByProductId(ssoEach.ProductId)
+
+				cabinetNameListStr := ""
+				for _, sscp := range sscps {
+					_, ssc := service.GetSmartStorageCabinetByCabinetID(sscp.CabinetId)
+					cabinetNameListStr += ssc.CabinetName + ","
 				}
+				cabinetNameListStr = strings.Trim(cabinetNameListStr, ",")
+				ssco := model.SmartStorageCurrentOrder{OrderId: ssoEach.OrderId, UserId: user.ID, ProductId: ssoEach.ProductId, ProductName: ssp.ProductName, CabinetList: cabinetNameListStr, OrderNumber: ssoEach.OrderNumber, PickNumber: 0}
+				service.CreateSmartStorageCurrentOrder(ssco)
 			}
+			//创建PassWeight
+			_, sscps, _ := service.GetAllCabinetProductList()
 
+			for _, sscp := range sscps {
+
+				sspw := model.SmartStoragePassWeight{OrderId: ssos[0].OrderId, CabinetId: sscp.CabinetId, ProductNumber: sscp.ProductNumber, ProductNewNumber: 0, Pass: 0}
+				service.CreateSmartStoragePassWeight(sspw)
+
+			}
+			//执行步骤1
+			service.SetSystemStatus(303)
+			InitCabinetProcessOne()
 		}
-		return
+	} else if sysStatus == 304 {
+		//开关门
+		openDoor(0)
+		time.Sleep(time.Second * 25)
+		closeDoor(0)
 	}
 
-	//创建CurrentOrder
-	for _, ssoEach := range ssos {
-		_, ssp := service.GetSmartStorageProductByProductId(ssoEach.ProductId)
-		_, sscps := service.GetCabinetProductListByProductId(ssoEach.ProductId)
-
-		cabinetNameListStr := ""
-		for _, sscp := range sscps {
-			_, ssc := service.GetSmartStorageCabinetByCabinetID(sscp.CabinetId)
-			cabinetNameListStr += ssc.CabinetName + ","
-		}
-		cabinetNameListStr = strings.Trim(cabinetNameListStr, ",")
-		ssco := model.SmartStorageCurrentOrder{OrderId: ssoEach.OrderId, UserId: user.ID, ProductId: ssoEach.ProductId, ProductName: ssp.ProductName, CabinetList: cabinetNameListStr, OrderNumber: ssoEach.OrderNumber, PickNumber: 0}
-		service.CreateSmartStorageCurrentOrder(ssco)
-	}
-	//创建PassWeight
+}
+func InitCabinetProcessOne() {
 	_, sscps, _ := service.GetAllCabinetProductList()
-
+	shelflist := make(map[string]bool)
 	for _, sscp := range sscps {
 
-		sspw := model.SmartStoragePassWeight{OrderId: ssos[0].OrderId, CabinetId: sscp.CabinetId, ProductNumber: sscp.ProductNumber, ProductNewNumber: 0, Pass: 0}
-		service.CreateSmartStoragePassWeight(sspw)
 		_, ssc := service.GetSmartStorageCabinetByCabinetID(sscp.CabinetId)
 		shelf := strings.Split(ssc.CabinetName, "-")[1]
 		if _, ok := shelflist[shelf]; !ok {
@@ -85,10 +95,16 @@ func EnterScanFaceID(scanID string) {
 		}
 
 	}
+}
 
+//OutDoorReboot 门外超时重启
+func OutDoorReboot() {
+	service.TruncateSmartStorageCurrentOrder()
+	service.TruncateSmartStoragePassWeight()
+	service.SetSystemStatus(101)
 }
 func allShelfSendInit() {
-	service.SetSystemStatus(5)
+
 	_, sscps, _ := service.GetAllCabinetProductList()
 	shelflist := make(map[string]bool)
 	for _, sscp := range sscps {
@@ -106,8 +122,15 @@ func allShelfSendInit() {
 //UpExitDoor 出门指令
 func UpExitDoor() {
 	status := service.GetSystemStatus()
-	if status == 3 {
+	if status == 304 {
+		service.SetSystemStatus(307)
 		allShelfSendInit()
+	}
+	if status == 201 || status == 101 { //防贼把101去掉
+		OutDoorReboot()
+		openDoor(0)
+		time.Sleep(time.Second * 10)
+		closeDoor(0)
 	}
 
 }

@@ -85,7 +85,7 @@ func UpdateSmartStorageOrder(smartStorageOrder *model.SmartStorageOrder) (err er
 	return err
 }
 func UpdateSmartStorageOrderStatus(smartStorageOrder *model.SmartStorageOrder) (err error) {
-	err = global.GVA_DB.Model(&model.SmartStorageOrder{}).Select("order_status").Update(smartStorageOrder).Error
+	err = global.GVA_DB.Model(smartStorageOrder).Update("order_status", smartStorageOrder.OrderStatus).Error
 	return err
 }
 
@@ -100,8 +100,8 @@ func GetSmartStorageOrder(id uint) (err error, smartStorageOrder model.SmartStor
 	err = global.GVA_DB.Where("id = ?", id).First(&smartStorageOrder).Error
 	return
 }
-func GetSmartStorageOrderByUserId(userId uint) (err error, smartStorageOrder model.SmartStorageOrder) {
-	err = global.GVA_DB.Where("user_id = ?", userId).First(&smartStorageOrder).Error
+func GetPermitSmartStorageOrderByUserId(userId uint) (err error, smartStorageOrder model.SmartStorageOrder) {
+	err = global.GVA_DB.Where("user_id = ? AND order_status = 0", userId).First(&smartStorageOrder).Error
 	return
 }
 func GetSmartStorageOrderList(id uint) (err error, smartStorageOrders []model.SmartStorageOrder) {

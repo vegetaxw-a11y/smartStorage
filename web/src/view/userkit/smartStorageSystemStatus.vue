@@ -9,12 +9,12 @@
               style="width: 100%"
               tooltip-effect="dark">
 
-      <el-table-column label="系统状态">
+      <!-- <el-table-column label="系统状态">
         <template slot-scope="scope">
           <div v-html="$options.filters.formatStatus(scope.row.systemStatus)"></div>
         </template>
-      </el-table-column>
-      <el-table-column label="备注"
+      </el-table-column> -->
+      <el-table-column label="系统状态"
                        width="180">
         <template slot-scope="scope">{{scope.row.comments}}</template>
       </el-table-column>
@@ -33,6 +33,7 @@ import {
   findSmartStorageSystemStatus,
   getSmartStorageSystemStatusList,
 } from '@/api/smartStorageSystemStatus' //  此处请自行替换地址
+import { getSmartStorageSystemStatusListList } from '@/api/smartStorageSystemStatusList'
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
 
@@ -47,6 +48,7 @@ export default {
       visible: false,
       type: '',
       deleteVisible: false,
+
       multipleSelection: [],
       formData: {
         systemStatus: null,
@@ -62,21 +64,9 @@ export default {
         return ''
       }
     },
-    formatStatus: function (data) {
-      switch (data) {
-        case 1:
-          return '正常'
-        case 2:
-          return '<span class="yellow">管理员理货</span>'
-        case 3:
-          return '<span class="yellow">取货中</span>'
-        case 4:
-          return '<span class="yellow">异常状态</span>'
-
-        default:
-          return '正常'
-      }
-    },
+    // formatStatus: function (data) {
+    //   return data
+    // },
     formatBoolean: function (bool) {
       if (bool != null) {
         return bool ? '是' : '否'
@@ -102,7 +92,7 @@ export default {
       this.multipleSelection = val
     },
     async onDelete() {
-      const ids = []
+      let ids = []
       this.multipleSelection &&
         this.multipleSelection.map((item) => {
           ids.push(item.ID)
@@ -171,6 +161,7 @@ export default {
   },
   created() {
     this.getTableData()
+
     this.DDDD()
   },
 }

@@ -102,6 +102,7 @@ import {
   getAllOrderList,
   getMyOrderList,
   updateSmartStorageOrderStatus,
+  smartStorageSystemStatusList,
 } from '@/api/smartStorageOrder'
 import { getLowNumberProductList } from '@/api/smartStorageProduct'
 import { formatTimeToStr } from '@/utils/data'

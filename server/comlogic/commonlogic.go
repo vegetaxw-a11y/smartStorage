@@ -48,7 +48,11 @@ func hexStringToFloat(hexStr string) float32 {
 
 //CmdRoute 上行命令路由
 func CmdRoute(com string, upcmd string) {
+
 	command := strings.Split(strings.Trim(upcmd, " "), " ")
+	if command[0] != "02" && command[len(command)-1] != "03" {
+		return
+	}
 	switch comdict[com] {
 	case "cabinet":
 		//标零
@@ -69,7 +73,14 @@ func CmdRoute(com string, upcmd string) {
 		}
 		//更新货架货物数量
 		if command[2] == "37" {
-
+			//预备更新 保留位00
+			//更新货物库存 保留位01
+			//进门前发送指令1 保留位02
+			//出门前盘货 保留位03
+			//04 领错物料重新init
+			if command[len(command)-9] == "00" {
+				upUpdateCabinetProduct(com, command)
+			}
 			if command[len(command)-9] == "01" {
 				upUpdateCabinetProduct(com, command)
 			}

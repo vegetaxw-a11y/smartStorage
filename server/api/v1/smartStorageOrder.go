@@ -97,16 +97,17 @@ func UpdateSmartStorageOrder(c *gin.Context) {
 func UpdateSmartStorageOrderStatus(c *gin.Context) {
 	var smartStorageOrder model.SmartStorageOrder
 	_ = c.ShouldBindJSON(&smartStorageOrder)
+
 	if smartStorageOrder.OrderStatus == 999 {
 		_, ssos := service.GetSmartStoragesOrderByOrderID(smartStorageOrder.OrderId)
 		for _, sso := range ssos {
 			sso.OrderStatus = 0
-			service.UpdateSmartStorageOrder(&sso)
+			service.UpdateSmartStorageOrderStatus(&sso)
 			response.OkWithMessage("更新成功", c)
 			return
 		}
 	}
-	err := service.UpdateSmartStorageOrder(&smartStorageOrder)
+	err := service.UpdateSmartStorageOrderStatus(&smartStorageOrder)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("更新失败，%v", err), c)
 	} else {
@@ -177,7 +178,7 @@ func GetMyOrderList(c *gin.Context) {
 	var pageInfo request.SmartStorageOrderSearch
 	userId, _ := strconv.Atoi(c.Request.Header.Get("x-user-id"))
 	_ = c.ShouldBindQuery(&pageInfo)
-	err, list, total := service.GetMyOrderList(pageInfo,userId)
+	err, list, total := service.GetMyOrderList(pageInfo, userId)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("获取数据失败，%v", err), c)
 	} else {

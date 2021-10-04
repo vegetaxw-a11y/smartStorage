@@ -74,6 +74,15 @@ func upSetSingWeight(com string, command []string) {
 
 }
 
+//接收预备更新指令
+func upPrepareCabinetPruduct(com string, command []string) {
+	status := getCmdStatus(command)
+	if status != "5a" && status != "31" {
+		return
+	}
+	service.SetSystemStatus(204)
+}
+
 //更新整个柜子库存容量
 //更新货物库存 保留位01
 func upUpdateCabinetProduct(com string, command []string) {
@@ -95,7 +104,8 @@ func upUpdateCabinetProduct(com string, command []string) {
 		//ssp.ProductNumber = sscp.ProductNumber
 		//service.UpdateSmartStorageProduct(&ssp)
 	}
-	service.SetSystemStatus(1)
+	service.SetSystemStatus(201)
+
 }
 
 //检验盘货步骤1发送结果 保留位02
@@ -112,12 +122,18 @@ func updatePassWeightCurrentOrder(com string, command []string) {
 	}
 	_, _, total := service.GetSmartStoragePassWeightStatusList(0)
 	if total == 0 {
-		setCurrentOrderLight("32")
-		openDoor(0)
-		time.Sleep(time.Second * 5)
-		closeDoor(0)
-		service.SetSystemStatus(2)
+		if service.GetSystemStatus() == 303 {
+			setCurrentOrderLight("32")
+			openDoor(0)
+			time.Sleep(time.Second * 5)
+			closeDoor(0)
+			service.SetSystemStatus(304)
+		} else if service.GetSystemStatus() == 309 {
+			service.SetSystemStatus(304)
+		}
+
 	}
+
 }
 func setCurrentOrderLight(lightCode string) {
 	_, sscos, _ := service.GetSmartStorageCurrentOrderInfoAllList()
@@ -139,8 +155,7 @@ func getBoxNumFromCommand(boxNumStr string, command []string) (proNum int) {
 
 //checkPassWeight 用户出门检查货物数量
 func checkPassWeight(com string, command []string) {
-	service.SetSystemComments("货物校验中")
-	service.SetSystemStatus(5)
+
 	status := getCmdStatus(command)
 	shelf, _ := getCabinetAttr(command)
 	shelfNum, _ := strconv.Atoi(shelf)
@@ -154,7 +169,8 @@ func checkPassWeight(com string, command []string) {
 		UpdateAllProd("04", shelfNum)
 		return
 	}
-
+	service.SetSystemStatus(308)
+	//该订单可通过的产品清单表，2为可通过，1为不可
 	_, sspws, _ := service.GetSmartStoragePassWeightListByShelf(com, shelf)
 
 	for _, sspw := range sspws {
@@ -168,8 +184,9 @@ func checkPassWeight(com string, command []string) {
 		service.UpdateSmartStoragePassWeight(&sspw)
 
 	}
+	//获取1的条目数
 	_, _, total := service.GetSmartStoragePassWeightStatusList(1)
-
+	//查看其余货柜是否被多拿
 	if total == 0 {
 		productOld := make(map[string]int)
 		productNew := make(map[string]int)
@@ -200,23 +217,24 @@ func checkPassWeight(com string, command []string) {
 			}
 
 		}
+		service.SetSystemComments(Comments)
 
 		if canPass {
-			service.SetSystemComments("门已打开")
+
 			openDoor(0)
-			time.Sleep(time.Second * 25)
+			time.Sleep(time.Second * 10)
 			closeDoor(0)
 			updateStorageByPassWeight(sspws)
 			updateOrderStatusByOrderId(sspws[0].OrderId)
 			setCurrentOrderLight("30")
 			service.TruncateSmartStorageCurrentOrder()
 			service.TruncateSmartStoragePassWeight()
-			service.SetSystemStatus(1)
-			service.SetSystemComments("")
+			service.SetSystemStatus(101)
+
 		} else {
-			service.SetSystemComments(Comments)
-			service.SetSystemStatus(5)
-			UpdateAllProd("04", shelfNum)
+
+			service.SetSystemStatus(309)
+			InitCabinetProcessOne()
 			//allShelfSendInit()
 		}
 

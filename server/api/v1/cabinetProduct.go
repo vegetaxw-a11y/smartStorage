@@ -31,9 +31,14 @@ func CreateCabinetProduct(c *gin.Context) {
 		response.OkWithMessage("创建成功", c)
 	}
 }
+
+//管理：发送货物指令2
 func UpdateShelf(c *gin.Context) {
 	var she model.Shelf
 	_ = c.ShouldBindJSON(&she)
+	if service.GetSystemStatus() != 204 {
+		return
+	}
 	if she.ShelfID != "0" {
 		shelfNum, _ := strconv.Atoi(she.ShelfID)
 		comlogic.UpdateAllProd("01", shelfNum)
@@ -43,9 +48,14 @@ func UpdateShelf(c *gin.Context) {
 	}
 
 }
+
+//管理：发送货物指令1
 func PrepareShelf(c *gin.Context) {
 	var she model.Shelf
 	_ = c.ShouldBindJSON(&she)
+	if service.GetSystemStatus() != 201 {
+		return
+	}
 	if she.ShelfID != "0" {
 		shelfNum, _ := strconv.Atoi(she.ShelfID)
 		comlogic.UpdateAllProd("00", shelfNum)
@@ -110,46 +120,35 @@ func UpdateCabinetProduct(c *gin.Context) {
 		response.FailWithMessage(fmt.Sprintf("更新失败，%v", err1), c)
 		return
 	} else {
+		systemStatus := service.GetSystemStatus()
 		//清零
 		if sscp.ProductNumber == 0 {
-			systemStatus := service.GetSystemStatus()
-			if systemStatus < 3 {
-				if systemStatus == 1 {
-					service.SetSystemStatus(2)
-				}
+
+			if systemStatus == 201 {
+				service.SetSystemStatus(202)
 				comlogic.SetZero(ssc.CabinetName)
 				response.OkWithMessage("更新成功", c)
-				return
-			} else {
-				response.FailWithMessage(fmt.Sprintf("更新失败，%v", "有用户在取货"), c)
+				service.SetSystemStatus(201)
 				return
 			}
 
 		} else if sscp.ProductNumber == 1000 {
-			systemStatus := service.GetSystemStatus()
-			if systemStatus < 3 {
-				if systemStatus == 1 {
-					service.SetSystemStatus(2)
-				}
+			//1000g标定
+
+			if systemStatus == 201 {
+				service.SetSystemStatus(203)
 				comlogic.Set1000(ssc.CabinetName)
 				response.OkWithMessage("更新成功", c)
-				return
-			} else {
-				response.FailWithMessage(fmt.Sprintf("更新失败，%v", "有用户在取货"), c)
+				service.SetSystemStatus(201)
 				return
 			}
 		} else if sscp.ProductNumber > 0 {
 			//初始化
-			systemStatus := service.GetSystemStatus()
-			if systemStatus < 3 {
-				if systemStatus == 1 {
-					service.SetSystemStatus(2)
-				}
+
+			if systemStatus == 201 {
+
 				comlogic.InitProduct(ssc.CabinetName, sscp.ProductNumber)
 				response.OkWithMessage("更新成功", c)
-				return
-			} else {
-				response.FailWithMessage(fmt.Sprintf("更新失败，%v", "有用户在取货"), c)
 				return
 			}
 		}

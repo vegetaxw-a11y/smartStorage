@@ -8,7 +8,8 @@ import (
 // 注册数据库表专用
 func DBTables() {
 	db := global.GVA_DB
-	db.AutoMigrate(model.SysUser{},
+	db.AutoMigrate(
+		model.SysUser{},
 		model.SysAuthority{},
 		model.SysApi{},
 		model.SysBaseMenu{},
@@ -34,6 +35,7 @@ func DBTables() {
 		model.SmartStorageSystemStatus{},
 		model.SmartStorageComLog{},
 		model.HkScan{},
+		model.SmartStorageSystemStatusList{},
 	)
 	global.GVA_LOG.Debug("register table success")
 }

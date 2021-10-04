@@ -10,7 +10,7 @@ type SmartStorageOrder struct {
 	gorm.Model
 	OrderId             string              `json:"orderId" form:"orderId" gorm:"column:order_id;comment:'';type:varchar(255)"`
 	UserId              int                 `json:"userId" form:"userId" gorm:"column:user_id;comment:'';type:int(11)"`
-	SysUser             SysUser             `gorm:"ForeignKey:UserId;AssociationForeignKey:ID"`
+	SysUser             SysUser             `gorm:"ForeignKey:UserId;AssociationForeignKey:UserId"`
 	ProductId           string              `json:"productId" form:"productId" gorm:"column:product_id;comment:'';type:varchar(255)"`
 	SmartStorageProduct SmartStorageProduct `gorm:"ForeignKey:ProductId;AssociationForeignKey:ProductId"`
 	OrderNumber         int                 `json:"orderNumber" form:"orderNumber" gorm:"column:order_number;comment:'';type:int(11)"`

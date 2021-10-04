@@ -75,14 +75,14 @@ func GetSystemComments() string {
 	return ssss.Comments
 }
 
-//SetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态 5:出门理货中
+//SetSystemStatus
 func SetSystemStatus(status int) {
 	_, ssss := GetSmartStorageSystemStatus(1)
 	ssss.SystemStatus = status
 	UpdateSmartStorageSystemStatus(&ssss)
 }
 
-//GetSystemStatus 1:正常 2:管理员理货 3:取货中 4:异常状态 5:出门理货中
+//GetSystemStatus
 func GetSystemStatus() int {
 	_, ssss := GetSmartStorageSystemStatus(1)
 	return ssss.SystemStatus
@@ -95,13 +95,13 @@ func GetSystemStatus() int {
 // @return                    error
 
 func GetSmartStorageSystemStatusInfoList(info request.SmartStorageSystemStatusSearch) (err error, list interface{}, total int) {
-	limit := info.PageSize
-	offset := info.PageSize * (info.Page - 1)
+	// limit := info.PageSize
+	// offset := info.PageSize * (info.Page - 1)
 	// 创建db
-	db := global.GVA_DB.Model(&model.SmartStorageSystemStatus{})
+	db := global.GVA_DB
 	var sssss []model.SmartStorageSystemStatus
+	err = db.Raw("SELECT a.id,a.created_at,a.updated_at,a.deleted_at,a.system_status,b.status_name comments FROM `smart_storage_system_status` a LEFT JOIN smart_storage_system_status_list b on a.system_status=b.system_status ").Scan(&sssss).Error
 	// 如果有条件搜索 下方会自动创建搜索语句
-	err = db.Count(&total).Error
-	err = db.Limit(limit).Offset(offset).Find(&sssss).Error
+	total = 1
 	return err, sssss, total
 }

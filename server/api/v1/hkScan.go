@@ -8,6 +8,7 @@ import (
 	"gin-vue-admin/model/request"
 	resp "gin-vue-admin/model/response"
 	"gin-vue-admin/service"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -20,13 +21,24 @@ import (
 // @Param data body model.HkScan true "创建HkScan"
 // @Success 200 {string} string "{"success":true,"data":{},"msg":"获取成功"}"
 // @Router /hkScan/createHkScan [post]
+//扫脸进门
 func CreateHkScan(c *gin.Context) {
 	var hkScan model.HkScan
 	_ = c.ShouldBindJSON(&hkScan)
-	sysStatus := service.GetSystemStatus()
-	if hkScan.ScanStatus == "MINOR_FACE_VERIFY_PASS" && sysStatus == 1 {
-		service.SetSystemStatus(10)
-		comlogic.EnterScanFaceID(hkScan.ScanId)
+
+	_, ssss := service.GetSmartStorageSystemStatus(1)
+
+	if hkScan.ScanStatus == "MINOR_FACE_VERIFY_PASS" {
+
+		//长时间无反馈
+		if int(time.Now().Sub(ssss.UpdatedAt).Seconds()) > 7200 {
+			comlogic.OutDoorReboot()
+
+		} else {
+			comlogic.EnterScanFaceID(hkScan.ScanId)
+
+		}
+
 	}
 	err := service.CreateHkScan(hkScan)
 	if err != nil {
