@@ -124,9 +124,9 @@ func updatePassWeightCurrentOrder(com string, command []string) {
 	if total == 0 {
 		if service.GetSystemStatus() == 303 {
 			setCurrentOrderLight("32")
-			openDoor(0)
+			OpenDoor(0)
 			time.Sleep(time.Second * 5)
-			closeDoor(0)
+			CloseDoor(0)
 			service.SetSystemStatus(304)
 		} else if service.GetSystemStatus() == 309 {
 			service.SetSystemStatus(304)
@@ -221,9 +221,9 @@ func checkPassWeight(com string, command []string) {
 
 		if canPass {
 
-			openDoor(0)
+			OpenDoor(0)
 			time.Sleep(time.Second * 10)
-			closeDoor(0)
+			CloseDoor(0)
 			updateStorageByPassWeight(sspws)
 			updateOrderStatusByOrderId(sspws[0].OrderId)
 			setCurrentOrderLight("30")

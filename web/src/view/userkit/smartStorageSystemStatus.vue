@@ -162,7 +162,7 @@ export default {
   created() {
     this.getTableData()
 
-    this.DDDD()
+    // this.DDDD()
   },
 }
 </script>

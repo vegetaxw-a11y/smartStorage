@@ -75,9 +75,9 @@ func EnterScanFaceID(scanID string) {
 		}
 	} else if sysStatus == 304 {
 		//开关门
-		openDoor(0)
+		OpenDoor(0)
 		time.Sleep(time.Second * 25)
-		closeDoor(0)
+		CloseDoor(0)
 	}
 
 }
@@ -128,9 +128,9 @@ func UpExitDoor() {
 	}
 	if status == 201 || status == 101 { //防贼把101去掉
 		OutDoorReboot()
-		openDoor(0)
+		OpenDoor(0)
 		time.Sleep(time.Second * 10)
-		closeDoor(0)
+		CloseDoor(0)
 	}
 
 }

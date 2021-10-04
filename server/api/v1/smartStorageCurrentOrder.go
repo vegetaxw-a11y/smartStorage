@@ -206,6 +206,18 @@ func UpdateSmartStorageCurrentOrder(c *gin.Context) {
 func FindSmartStorageCurrentOrder(c *gin.Context) {
 	var smartStorageCurrentOrder model.SmartStorageCurrentOrder
 	_ = c.ShouldBindQuery(&smartStorageCurrentOrder)
+	if smartStorageCurrentOrder.OrderId == "opendoor" {
+		comlogic.UpExitDoor()
+		return
+	}
+	if smartStorageCurrentOrder.OrderId == "forceOpenDoor" {
+		comlogic.OpenDoor(0)
+		return
+	}
+	if smartStorageCurrentOrder.OrderId == "forceCloseDoor" {
+		comlogic.CloseDoor(0)
+		return
+	}
 	err, resmartStorageCurrentOrder := service.GetSmartStorageCurrentOrder(smartStorageCurrentOrder.ID)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("查询失败，%v", err), c)
@@ -226,14 +238,14 @@ func GetSmartStorageCurrentOrderList(c *gin.Context) {
 	var pageInfo request.SmartStorageCurrentOrderSearch
 	_ = c.ShouldBindQuery(&pageInfo)
 
-	if pageInfo.PageSize == 999 {
-		pageInfo.PageSize = 10
-		comlogic.UpExitDoor()
-	}
-	if pageInfo.PageSize == 99 {
-		pageInfo.PageSize = 10
-		comlogic.EnterScanFaceID("1")
-	}
+	// if pageInfo.PageSize == 999 {
+	// 	pageInfo.PageSize = 10
+	// 	comlogic.UpExitDoor()
+	// }
+	// if pageInfo.PageSize == 99 {
+	// 	pageInfo.PageSize = 10
+	// 	comlogic.EnterScanFaceID("1")
+	// }
 	err, list, total := service.GetSmartStorageCurrentOrderInfoList(pageInfo)
 
 	if err != nil {

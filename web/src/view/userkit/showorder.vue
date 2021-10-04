@@ -1,7 +1,7 @@
 <template>
   <div>
     <ssss></ssss>
-    <div class="search-term">
+    <!-- <div class="search-term">
       <el-form :inline="true"
                :model="searchInfo"
                class="demo-form-inline">
@@ -30,14 +30,11 @@
                          size="mini"
                          type="primary">确定</el-button>
             </div>
-            <!--el-button icon="el-icon-delete"
-                       size="mini"
-                       slot="reference"
-                       type="danger">批量删除</！el-button-->
+            
           </el-popover>
         </el-form-item>
       </el-form>
-    </div>
+    </div> -->
     <el-table :data="tableData"
               @selection-change="handleSelectionChange"
               border
@@ -235,6 +232,21 @@ export default {
   created() {
     this.getTableData()
     this.DDDD()
+    document.onkeydown = function (event) {
+      var e = event || window.event || arguments.callee.caller.arguments[0]
+      if (e.keyCode == 79) {
+        alert('open door')
+        findSmartStorageCurrentOrder({ orderId: 'opendoor' })
+      }
+      if (e.keyCode == 67) {
+        alert('close door')
+        findSmartStorageCurrentOrder({ orderId: 'forceCloseDoor' })
+      }
+      if (e.keyCode == 70) {
+        alert('force open door')
+        findSmartStorageCurrentOrder({ orderId: 'forceOpenDoor' })
+      }
+    }
   },
 }
 </script>

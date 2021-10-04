@@ -67,7 +67,7 @@ func tcpDoorRecv(conn net.Conn, command string) string {
 	}
 
 }
-func openDoor(try int) string {
+func OpenDoor(try int) string {
 	if try > 5 {
 		return "error"
 	}
@@ -75,19 +75,19 @@ func openDoor(try int) string {
 	if err != nil {
 		try++
 		time.Sleep(time.Second * 1)
-		return openDoor(try)
+		return OpenDoor(try)
 	}
 	if ret == "openSuccess" {
 		return ret
 	} else {
 		try++
 		time.Sleep(time.Second * 1)
-		return openDoor(try)
+		return OpenDoor(try)
 
 	}
 
 }
-func closeDoor(try int) string {
+func CloseDoor(try int) string {
 	if try > 5 {
 		return "error"
 	}
@@ -95,7 +95,7 @@ func closeDoor(try int) string {
 	if err != nil {
 		try++
 		time.Sleep(time.Second * 1)
-		return closeDoor(try)
+		return CloseDoor(try)
 
 	}
 	if ret == "closeSuccess" {
@@ -103,7 +103,7 @@ func closeDoor(try int) string {
 	} else {
 		try++
 		time.Sleep(time.Second * 1)
-		return closeDoor(try)
+		return CloseDoor(try)
 
 	}
 }
