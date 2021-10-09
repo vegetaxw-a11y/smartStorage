@@ -76,6 +76,8 @@ export default {
     },
   },
   methods: {
+    forceOpenDoor() {},
+    forceReset() {},
     DDDD() {
       setInterval(
         this.onSubmit, //刷新页面

@@ -8,6 +8,7 @@ import (
 	"gin-vue-admin/model/request"
 	resp "gin-vue-admin/model/response"
 	"gin-vue-admin/service"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -212,6 +213,13 @@ func FindSmartStorageCurrentOrder(c *gin.Context) {
 	}
 	if smartStorageCurrentOrder.OrderId == "forceOpenDoor" {
 		comlogic.OpenDoor(0)
+		return
+	}
+	if smartStorageCurrentOrder.OrderId == "forceReset" {
+		comlogic.OutDoorReboot()
+		comlogic.OpenDoor(0)
+		time.Sleep(time.Second * 10)
+		comlogic.CloseDoor(0)
 		return
 	}
 	if smartStorageCurrentOrder.OrderId == "forceCloseDoor" {

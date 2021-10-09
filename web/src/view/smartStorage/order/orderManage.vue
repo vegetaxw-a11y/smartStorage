@@ -1,5 +1,6 @@
 <template>
   <div>
+    <ssss></ssss>
     <div class="search-term">
       <el-form :inline="true"
                :model="searchInfo"
@@ -54,16 +55,17 @@
           <el-popover placement="top"
                       v-model="orderCancelVisible[scope.$index]"
                       width="160">
-            <p>确定通过吗？</p>
+            <p>确定取消吗？</p>
             <div style="text-align: right; margin: 0">
 
-              <el-button @click="fixOrder(scope.row)"
+              <el-button @click="deleteOrder(scope.row)"
                          size="mini"
                          type="primary">确定</el-button>
             </div>
             <el-button slot="reference"
                        size="mini"
-                       type="danger">强制放行</el-button>
+                       :disabled="scope.row.orderStatus=='10'"
+                       type="danger">取消订单</el-button>
           </el-popover>
 
         </template>
@@ -91,11 +93,15 @@ import {
   getAllOrderList,
   updateSmartStorageOrderStatus,
 } from '@/api/smartStorageOrder'
+import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatusAdmin'
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
 export default {
   name: 'orderManage',
   mixins: [infoList],
+  components: {
+    ssss: smartStorageSystemStatus,
+  },
   data() {
     return {
       listApi: getAllOrderList,
@@ -115,15 +121,16 @@ export default {
     },
   },
   methods: {
-    async fixOrder(val) {
+    async deleteOrder(val) {
       let res
-      val.orderStatus = 10
-      res = await updateSmartStorageOrderStatus(val)
+
+      res = await deleteSmartStorageOrder(val)
       if (res.code == 0) {
         this.$message({
           type: 'success',
-          message: '更改成功',
+          message: '取消成功',
         })
+        this.getTableData()
       }
     },
     async passOrder(val) {
@@ -135,6 +142,7 @@ export default {
           type: 'success',
           message: '更改成功',
         })
+        this.getTableData()
       }
     },
     async passAllOrder(val) {
@@ -147,6 +155,7 @@ export default {
           type: 'success',
           message: '更改成功',
         })
+        this.getTableData()
       }
     },
     formatStatus(row, column) {

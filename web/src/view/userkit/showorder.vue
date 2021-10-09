@@ -108,7 +108,7 @@ export default {
   methods: {
     DDDD() {
       setInterval(
-        this.getNextPage(), //刷新页面
+        this.getNextPage, //刷新页面
         6000
       )
     }, //这就是 一分钟
