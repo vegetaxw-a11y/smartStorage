@@ -13,6 +13,7 @@ import (
 
 func JsonInBlacklist(jwtList model.JwtBlacklist) (err error) {
 	err = global.GVA_DB.Create(&jwtList).Error
+
 	return
 }
 
