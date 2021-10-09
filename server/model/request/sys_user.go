@@ -8,8 +8,8 @@ type RegisterStruct struct {
 	Username    string `json:"userName"`
 	Password    string `json:"passWord"`
 	NickName    string `json:"nickName" gorm:"default:'QMPlusUser'"`
-	HeaderImg   string `json:"headerImg" gorm:"default:'http://www.henrongyi.top/avatar/lufu.jpg'"`
-	AuthorityId string `json:"authorityId" gorm:"default:888"`
+	HeaderImg   string `json:"headerImg" gorm:"default:'http://localhost/gofile/fileDir/avatar/1605258082_10.png'"`
+	AuthorityId string `json:"authorityId" gorm:"default:999"`
 	ScanID      string `json:"scanID"  gorm:"column:scan_id;comment:'扫描码'"`
 }
 

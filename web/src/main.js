@@ -1,17 +1,18 @@
 import Vue from 'vue'
 import App from './App.vue'
 // 引入element
-import ElementUI from 'element-ui';
-import 'element-ui/lib/theme-chalk/index.css';
+import ElementUI from 'element-ui'
+import 'element-ui/lib/theme-chalk/index.css'
 // 全局配置elementui的dialog不能通过点击遮罩层关闭
 ElementUI.Dialog.props.closeOnClickModal.default = false
-Vue.use(ElementUI);
+Vue.use(ElementUI)
 // 引入封装的router
 import router from '@/router/index'
 
 // canvas背景插件
 import vueParticleLine from 'vue-particle-line'
 import 'vue-particle-line/dist/vue-particle-line.css'
+
 Vue.use(vueParticleLine)
 
 // time line css
@@ -39,23 +40,19 @@ Vue.config.productionTip = false
 import Bus from '@/utils/bus.js'
 Vue.use(Bus)
 
-import APlayer from '@moefe/vue-aplayer';
+import APlayer from '@moefe/vue-aplayer'
 
 Vue.use(APlayer, {
-    defaultCover: 'https://github.com/u3u.png',
-    productionTip: true,
-});
-
+	defaultCover: 'https://github.com/u3u.png',
+	productionTip: true,
+})
 
 new Vue({
-    render: h => h(App),
-    router,
-    store
+	render: (h) => h(App),
+	router,
+	store,
 }).$mount('#app')
 
 //引入echarts
 import echarts from 'echarts'
-Vue.prototype.$echarts = echarts;
-
-
-
+Vue.prototype.$echarts = echarts

@@ -1,83 +1,55 @@
 <template>
   <div>
-    <ssss></ssss>
-    <!-- <div class="search-term">
-      <el-form :inline="true"
-               :model="searchInfo"
-               class="demo-form-inline">
-        <el-form-item>
-          <el-button @click="onSubmit"
-                     type="primary">查询</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="onTestEnter"
-                     type="danger">测试进门</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-button @click="onTestExit"
-                     type="danger">测试出门</el-button>
-        </el-form-item>
-        <el-form-item>
-          <el-popover placement="top"
-                      v-model="deleteVisible"
-                      width="160">
-            <p>确定要删除吗？</p>
-            <div style="text-align: right; margin: 0">
-              <el-button @click="deleteVisible = false"
-                         size="mini"
-                         type="text">取消</el-button>
-              <el-button @click="onDelete"
-                         size="mini"
-                         type="primary">确定</el-button>
-            </div>
-            
-          </el-popover>
-        </el-form-item>
-      </el-form>
-    </div> -->
-    <el-table :data="tableData"
-              @selection-change="handleSelectionChange"
-              border
-              ref="multipleTable"
-              stripe
-              style="width: 100%"
-              tooltip-effect="dark">
+    <el-container>
+      <el-aside width="200px">
+        <div><img src="@/assets/logo_login.png"
+               id="logo"></div>
+        <div id="title">南通电网无人仓</div>
+      </el-aside>
 
-      <el-table-column label="订单时间">
-        <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
-      </el-table-column>
+      <el-container>
+        <el-header height="100">
+          <ssss></ssss>
+        </el-header>
+        <el-main>
 
-      <el-table-column label="订单编号"
-                       prop="orderId"></el-table-column>
+          <el-table :data="tableData"
+                    @selection-change="handleSelectionChange"
+                    border
+                    ref="multipleTable"
+                    stripe
+                    style="width: 100%"
+                    tooltip-effect="dark">
 
-      <el-table-column label="用户编号"
-                       prop="userId"></el-table-column>
+            <el-table-column label="订单时间">
+              <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
+            </el-table-column>
 
-      <el-table-column label="货品名称"
-                       prop="productName"></el-table-column>
-      <el-table-column label="货架号"
-                       prop="cabinetList"></el-table-column>
+            <el-table-column label="订单编号"
+                             prop="orderId"></el-table-column>
 
-      <el-table-column label="预定数"
-                       prop="orderNumber"></el-table-column>
+            <el-table-column label="用户编号"
+                             prop="userId"></el-table-column>
 
-    </el-table>
+            <el-table-column label="货品名称"
+                             prop="productName"></el-table-column>
+            <el-table-column label="货架号"
+                             prop="cabinetList"></el-table-column>
 
-    <el-dialog :before-close="closeDialog"
-               :visible.sync="dialogFormVisible"
-               title="操作">
-      确定已拿齐货品吗？
-      <div class="dialog-footer"
-           slot="footer">
-        <el-button @click="closeDialog">取 消</el-button>
-        <el-button @click="enterDialog"
-                   type="primary">确 定</el-button>
-      </div>
-    </el-dialog>
+            <el-table-column label="预定数"
+                             prop="orderNumber"></el-table-column>
+
+          </el-table>
+
+        </el-main>
+      </el-container>
+    </el-container>
   </div>
+
 </template>
 
 <script>
+import { Message, Loading } from 'element-ui'
 import {
   createSmartStorageCurrentOrder,
   deleteSmartStorageCurrentOrder,
@@ -88,7 +60,7 @@ import {
 } from '@/api/smartStorageCurrentOrder' //  此处请自行替换地址
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
-import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatus'
+import smartStorageSystemStatus from '@/view/userkit/ssUser'
 
 export default {
   name: 'SmartStorageCurrentOrder',
@@ -235,15 +207,15 @@ export default {
     document.onkeydown = function (event) {
       var e = event || window.event || arguments.callee.caller.arguments[0]
       if (e.keyCode == 79) {
-        alert('open door')
+        Message({ showClose: true, message: '开门', type: 'info' })
         findSmartStorageCurrentOrder({ orderId: 'opendoor' })
       }
       if (e.keyCode == 67) {
-        alert('close door')
+        Message({ showClose: true, message: '关门', type: 'info' })
         findSmartStorageCurrentOrder({ orderId: 'forceCloseDoor' })
       }
       if (e.keyCode == 70) {
-        alert('force open door')
+        Message({ showClose: true, message: '强制开门', type: 'info' })
         findSmartStorageCurrentOrder({ orderId: 'forceOpenDoor' })
       }
     }
@@ -252,4 +224,41 @@ export default {
 </script>
 
 <style>
+#title {
+  height: 100px;
+  margin-top: -100px;
+  color: #fff;
+  font-size: 20px;
+}
+#logo {
+  width: 100px;
+  background-color: white;
+  border-radius: 100px;
+}
+.el-header,
+.el-footer {
+  background-color: #e9eef3;
+  color: var(--el-text-color-primary);
+  text-align: center;
+  margin-left: 200px;
+  /* line-height: 60px; */
+}
+.el-aside {
+  background-color: #d3dce6;
+  color: var(--el-text-color-primary);
+  text-align: center;
+  line-height: 200px;
+}
+
+.el-main {
+  background-color: #e9eef3;
+  color: var(--el-text-color-primary);
+  text-align: center;
+
+  margin-left: 200px;
+}
+
+body > .el-container {
+  margin-bottom: 40px;
+}
 </style>

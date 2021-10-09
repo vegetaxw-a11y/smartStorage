@@ -20,6 +20,8 @@ var doorCommand = map[string]string{
 
 func sendDoorCommand(command string) (body string, err error) {
 	body = ""
+	command = strings.Replace(command, " ", "", -1)
+
 	commandHex, _ := hex.DecodeString(command)
 	conn, err := net.DialTimeout("tcp", global.GVA_CONFIG.System.DoorIPaddr, 2*time.Second)
 	tryconn := 1

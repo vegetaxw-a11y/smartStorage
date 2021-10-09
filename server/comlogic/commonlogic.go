@@ -79,7 +79,7 @@ func CmdRoute(com string, upcmd string) {
 			//出门前盘货 保留位03
 			//04 领错物料重新init
 			if command[len(command)-9] == "00" {
-				upUpdateCabinetProduct(com, command)
+				upPrepareCabinetPruduct(com, command)
 			}
 			if command[len(command)-9] == "01" {
 				upUpdateCabinetProduct(com, command)

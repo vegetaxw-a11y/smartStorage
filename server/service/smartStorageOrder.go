@@ -25,7 +25,12 @@ func CreateSmartStorageOrder(smartStorageOrderListReq request.SmartStorageOrderL
 		for _, sso := range smartStorageOrderListReq.SmartStorageOrderList {
 
 			_, ssp := GetSmartStorageProductByProductId(sso.ProductId)
-			if sso.OrderNumber > ssp.ProductNumber {
+			_, bssps := GetBookedSmartStorageOrderByProductId(sso.ProductId)
+			total_bssp := 0
+			for _, bssp := range bssps {
+				total_bssp += bssp.OrderNumber
+			}
+			if sso.OrderNumber > ssp.ProductNumber+total_bssp {
 				canOrder = false
 				break
 			}
@@ -118,6 +123,10 @@ func GetSmartStoragesOrderByOrderID(orderId string) (err error, smartStorageOrde
 }
 func GetSmartStorageOrderByOrderIDProductId(orderId string, productID string) (err error, smartStorageOrder model.SmartStorageOrder) {
 	err = global.GVA_DB.Where("order_id = ? AND product_id = ?", orderId, productID).Find(&smartStorageOrder).Error
+	return
+}
+func GetBookedSmartStorageOrderByProductId(productID string) (err error, smartStorageOrder []model.SmartStorageOrder) {
+	err = global.GVA_DB.Where("order_status != 10 AND product_id = ?", productID).Find(&smartStorageOrder).Error
 	return
 }
 

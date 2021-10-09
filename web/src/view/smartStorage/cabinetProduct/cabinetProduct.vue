@@ -51,11 +51,11 @@
         </el-form-item>
         <el-form-item>
           <el-button @click="updatePrepare"
-                     type="primary">货柜预备更新(重要)</el-button>
+                     type="primary">第一步：货柜预备</el-button>
         </el-form-item>
         <el-form-item>
           <el-button @click="updateAll"
-                     type="primary">货柜更新(重要)</el-button>
+                     type="primary">第二步：货柜更新</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -302,6 +302,7 @@ export default {
           this.updateShelf(this.shelf)
         }
       })
+      this.init()
     },
     updatePrepare() {
       //this.page = 1
@@ -331,7 +332,7 @@ export default {
           message: '删除成功',
         })
         this.deleteVisible = false
-        this.getTableData()
+        this.init()
       }
     },
     async updateCabinetProduct(row) {
@@ -358,7 +359,7 @@ export default {
           type: 'success',
           message: '删除成功',
         })
-        this.getTableData()
+        this.init()
       }
     },
     async prepareShelf(data) {
@@ -409,7 +410,7 @@ export default {
             message: '创建/更改成功',
           })
           this.closeDialog()
-          this.getTableData()
+          this.init()
         }
         this.$refs['elForm'].resetFields()
       }

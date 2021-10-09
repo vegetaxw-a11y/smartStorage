@@ -128,8 +128,10 @@ func updatePassWeightCurrentOrder(com string, command []string) {
 			time.Sleep(time.Second * 5)
 			CloseDoor(0)
 			service.SetSystemStatus(304)
+
 		} else if service.GetSystemStatus() == 309 {
 			service.SetSystemStatus(304)
+
 		}
 
 	}
@@ -220,7 +222,7 @@ func checkPassWeight(com string, command []string) {
 		service.SetSystemComments(Comments)
 
 		if canPass {
-
+			service.SetSystemComments("货物取完，请通过自动门")
 			OpenDoor(0)
 			time.Sleep(time.Second * 10)
 			CloseDoor(0)
@@ -230,6 +232,7 @@ func checkPassWeight(com string, command []string) {
 			service.TruncateSmartStorageCurrentOrder()
 			service.TruncateSmartStoragePassWeight()
 			service.SetSystemStatus(101)
+			service.SetSystemComments("")
 
 		} else {
 

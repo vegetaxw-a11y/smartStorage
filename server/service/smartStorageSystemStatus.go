@@ -4,6 +4,7 @@ import (
 	"gin-vue-admin/global"
 	"gin-vue-admin/model"
 	"gin-vue-admin/model/request"
+	"gin-vue-admin/model/response"
 )
 
 // @title    CreateSmartStorageSystemStatus
@@ -99,9 +100,9 @@ func GetSmartStorageSystemStatusInfoList(info request.SmartStorageSystemStatusSe
 	// offset := info.PageSize * (info.Page - 1)
 	// 创建db
 	db := global.GVA_DB
-	var sssss []model.SmartStorageSystemStatus
-	err = db.Raw("SELECT a.id,a.created_at,a.updated_at,a.deleted_at,a.system_status,b.status_name comments FROM `smart_storage_system_status` a LEFT JOIN smart_storage_system_status_list b on a.system_status=b.system_status ").Scan(&sssss).Error
+	var ssssR []response.SmartStorageSystemStatusRes
+	err = db.Raw("SELECT a.id,a.created_at,a.updated_at,a.deleted_at,a.system_status,b.status_name comments2,a.comments FROM `smart_storage_system_status` a LEFT JOIN smart_storage_system_status_list b on a.system_status=b.system_status ").Scan(&ssssR).Error
 	// 如果有条件搜索 下方会自动创建搜索语句
 	total = 1
-	return err, sssss, total
+	return err, ssssR, total
 }

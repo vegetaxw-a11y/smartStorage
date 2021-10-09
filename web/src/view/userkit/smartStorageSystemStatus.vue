@@ -6,15 +6,15 @@
               border
               ref="multipleTable"
               stripe
-              style="width: 100%"
               tooltip-effect="dark">
 
-      <!-- <el-table-column label="系统状态">
-        <template slot-scope="scope">
-          <div v-html="$options.filters.formatStatus(scope.row.systemStatus)"></div>
-        </template>
-      </el-table-column> -->
       <el-table-column label="系统状态"
+                       width="180">
+        <template slot-scope="scope">
+          {{scope.row.comments2}}
+        </template>
+      </el-table-column>
+      <el-table-column label="提示"
                        width="180">
         <template slot-scope="scope">{{scope.row.comments}}</template>
       </el-table-column>
@@ -162,7 +162,7 @@ export default {
   created() {
     this.getTableData()
 
-    // this.DDDD()
+    this.DDDD()
   },
 }
 </script>

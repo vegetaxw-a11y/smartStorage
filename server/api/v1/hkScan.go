@@ -35,7 +35,9 @@ func CreateHkScan(c *gin.Context) {
 			comlogic.OutDoorReboot()
 
 		} else {
+			// if ssss.SystemStatus != 101 || ssss.SystemStatus/200 != 2 {
 			comlogic.EnterScanFaceID(hkScan.ScanId)
+			// }
 
 		}
 
