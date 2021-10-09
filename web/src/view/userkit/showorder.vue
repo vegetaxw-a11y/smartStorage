@@ -139,21 +139,25 @@ export default {
         6000
       )
     }, //这就是 一分钟
+    getNextPage(){
+      let totalPage=Math.ceil(this.total/10)
+      if(totalPage==this.page){
+        this.page=1
+        this.pageSize=10
+        this.getTableData()
+      }else{
+        this.page=this.page+1
+        this.pageSize=10
+        this.getTableData()
+      }
+
+    },
     onSubmit() {
       this.page = 1
-      this.pageSize = 100
+      this.pageSize = 10
       this.getTableData()
     },
-    onTestEnter() {
-      this.page = 1
-      this.pageSize = 99
-      this.getTableData()
-    },
-    onTestExit() {
-      this.page = 1
-      this.pageSize = 999
-      this.getTableData()
-    },
+    
     handleSelectionChange(val) {
       this.multipleSelection = val
     },
