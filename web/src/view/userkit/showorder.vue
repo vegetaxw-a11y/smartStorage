@@ -102,6 +102,7 @@ export default {
       dialogFormVisible: false,
       visible: false,
       type: '',
+      pageAllSize: 10,
       deleteVisible: false,
       multipleSelection: [],
       formData: {
@@ -135,29 +136,28 @@ export default {
   methods: {
     DDDD() {
       setInterval(
-        this.onSubmit, //刷新页面
+        this.getNextPage(), //刷新页面
         6000
       )
     }, //这就是 一分钟
-    getNextPage(){
-      let totalPage=Math.ceil(this.total/10)
-      if(totalPage==this.page){
-        this.page=1
-        this.pageSize=10
+    getNextPage() {
+      let totalPage = Math.ceil(this.total / this.pageAllSize)
+      if (totalPage == this.page) {
+        this.page = 1
+        this.pageSize = this.pageAllSize
         this.getTableData()
-      }else{
-        this.page=this.page+1
-        this.pageSize=10
+      } else {
+        this.page = this.page + 1
+        this.pageSize = this.pageAllSize
         this.getTableData()
       }
-
     },
     onSubmit() {
       this.page = 1
-      this.pageSize = 10
+      this.pageSize = this.pageAllSize
       this.getTableData()
     },
-    
+
     handleSelectionChange(val) {
       this.multipleSelection = val
     },
