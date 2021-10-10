@@ -70,6 +70,10 @@ func GetSmartStorageCabinetByCabinetID(cabinetID int) (err error, smartStorageCa
 	err = global.GVA_DB.Where("cabinet_id = ?", cabinetID).First(&smartStorageCabinet).Error
 	return
 }
+func GetSmartStorageAllCabinetName() (err error, smartStorageCabinets []model.SmartStorageCabinet) {
+	err = global.GVA_DB.Find(&smartStorageCabinets).Error
+	return
+}
 
 // @title    GetSmartStorageCabinetInfoList
 // @description   get SmartStorageCabinet list by pagination, 分页获取用户列表

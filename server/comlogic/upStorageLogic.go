@@ -24,6 +24,23 @@ func upSetZero(com string, command []string) {
 
 }
 
+//检查货物重量是否匹配
+func upCheckCabinetWeight(com string, command []string) {
+	status := getCmdStatus(command)
+	if status != "5a" {
+		return
+	}
+	shelf, box := getCabinetAttr(command)
+	weightString := command[9] + command[8] + command[7] + command[6]
+
+	weight := hexstringToNumber(weightString)
+	_, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	if !(sscp.Weight*sscp.ProductNumber < weight+50 && sscp.Weight*sscp.ProductNumber > weight-50) {
+		service.SetSystemStatus(102)
+		service.SetSystemComments("COM1-" + shelf + "-" + box + "货物数量错误\n")
+	}
+}
+
 //初始化第一批物品
 func upSetFirstProd(com string, command []string) {
 	status := getCmdStatus(command)
@@ -233,6 +250,7 @@ func checkPassWeight(com string, command []string) {
 			service.TruncateSmartStoragePassWeight()
 			service.SetSystemStatus(101)
 			service.SetSystemComments("")
+			CheckAllCabinet()
 
 		} else {
 

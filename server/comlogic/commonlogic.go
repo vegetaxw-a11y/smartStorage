@@ -66,6 +66,9 @@ func CmdRoute(com string, upcmd string) {
 			if command[10] == "01" {
 				upSetFirstProd(com, command)
 			}
+			if command[10] == "02" {
+				upCheckCabinetWeight(com, command)
+			}
 		}
 		//设置货品参数
 		if command[2] == "36" {

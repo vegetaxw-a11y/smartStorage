@@ -217,6 +217,28 @@ func InitProduct(cabinetName string, productNum int) {
 	sendCommand(com, retCommand)
 	SetLight(cabinetName, "31")
 }
+func CheckAllCabinet() {
+	_, cabinets := service.GetSmartStorageAllCabinetName()
+	for _, cabinet := range cabinets {
+		CheckWeight(cabinet.CabinetName)
+	}
+}
+
+//检查货物重量是否匹配
+func CheckWeight(cabinetName string) {
+	com, shelf, box := splitCabinetName(cabinetName)
+
+	retCommand := "32 "
+	retCommand += shelf + " "
+	retCommand += box + " "
+	retCommand += "31 02"
+
+	retCommand += " 00 00 00 00"
+	retCommand = buildWholeCmd(retCommand)
+
+	sendCommand(com, retCommand)
+
+}
 
 //设置货物参数
 //保留1 00

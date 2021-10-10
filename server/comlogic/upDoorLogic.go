@@ -75,6 +75,10 @@ func EnterScanFaceID(scanID string) {
 			InitCabinetProcessOne()
 		}
 	} else if sysStatus == 304 {
+		err, _ = service.GetSmartStorageCurrentOrderByNotUserID(user.ID)
+		if err == nil {
+			return
+		}
 		//开关门
 		OpenDoor(0)
 		time.Sleep(time.Second * 25)
