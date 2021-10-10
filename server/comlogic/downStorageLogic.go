@@ -233,7 +233,6 @@ func CheckWeight(cabinetName string) {
 	retCommand += shelf + " "
 	retCommand += box + " "
 	retCommand += "31 02"
-
 	retCommand += " 00 00 00 00"
 	retCommand = buildWholeCmd(retCommand)
 
