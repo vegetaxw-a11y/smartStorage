@@ -221,6 +221,7 @@ func CheckAllCabinet() {
 	_, cabinets := service.GetSmartStorageAllCabinetName()
 	for _, cabinet := range cabinets {
 		CheckWeight(cabinet.CabinetName)
+		time.Sleep(time.Second * 2)
 	}
 }
 
