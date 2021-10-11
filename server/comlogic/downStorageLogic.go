@@ -42,7 +42,7 @@ func tcpRecv(conn net.Conn) {
 
 }
 func resent(command string) {
-	time.Sleep(time.Microsecond * 200)
+	time.Sleep(time.Millisecond * 200)
 	conn, err := net.DialTimeout("tcp", global.GVA_CONFIG.System.StorageIPaddr, 2*time.Second)
 	for err != nil {
 		time.Sleep(time.Second * 1)

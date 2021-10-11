@@ -81,7 +81,7 @@ func EnterScanFaceID(scanID string) {
 		}
 		//开关门
 		OpenDoor(0)
-		time.Sleep(time.Second * 25)
+		time.Sleep(time.Second * 15)
 		CloseDoor(0)
 	}
 
@@ -97,6 +97,7 @@ func InitCabinetProcessOne() {
 			shelflist[shelf] = true
 			shelfNum, _ := strconv.Atoi(shelf)
 			UpdateAllProd("02", shelfNum)
+			time.Sleep(time.Millisecond * 50)
 		}
 
 	}
@@ -119,6 +120,7 @@ func allShelfSendInit() {
 			shelflist[shelf] = true
 			shelfNum, _ := strconv.Atoi(shelf)
 			UpdateAllProd("03", shelfNum)
+			time.Sleep(time.Millisecond * 50)
 		}
 
 	}
@@ -134,7 +136,7 @@ func UpExitDoor() {
 	if status == 201 || status == 101 { //防贼把101去掉
 		OutDoorReboot()
 		OpenDoor(0)
-		time.Sleep(time.Second * 10)
+		time.Sleep(time.Second * 15)
 		CloseDoor(0)
 	}
 

@@ -26,7 +26,7 @@ func sendDoorCommand(command string) (body string, err error) {
 	conn, err := net.DialTimeout("tcp", global.GVA_CONFIG.System.DoorIPaddr, 2*time.Second)
 	tryconn := 1
 	for err != nil {
-		time.Sleep(time.Second * 1)
+		time.Sleep(time.Millisecond * 100)
 		conn, err = net.DialTimeout("tcp", global.GVA_CONFIG.System.DoorIPaddr, 2*time.Second)
 		tryconn++
 		if tryconn == 20 {

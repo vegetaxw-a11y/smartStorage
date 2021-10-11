@@ -98,7 +98,7 @@
         <template slot-scope="scope">
           <el-button @click="updateCabinetProduct(scope.row)"
                      size="small"
-                     type="primary">配置</el-button>
+                     type="primary">初始化配置</el-button>
           <el-popover placement="top"
                       width="160"
                       v-model="scope.row.visible">
@@ -186,7 +186,7 @@
            slot="footer">
         <el-button @click="closeDialog">取 消</el-button>
         <el-button @click="enterDialog(-1)"
-                   type="primary">确 定</el-button>
+                   type="primary">称重(完成后需要取走货物)</el-button>
       </div>
     </el-dialog>
   </div>

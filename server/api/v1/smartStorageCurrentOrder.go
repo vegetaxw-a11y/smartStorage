@@ -218,7 +218,7 @@ func FindSmartStorageCurrentOrder(c *gin.Context) {
 	if smartStorageCurrentOrder.OrderId == "forceReset" {
 		comlogic.OutDoorReboot()
 		comlogic.OpenDoor(0)
-		time.Sleep(time.Second * 10)
+		time.Sleep(time.Second * 15)
 		comlogic.CloseDoor(0)
 		return
 	}
