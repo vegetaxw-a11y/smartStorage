@@ -54,6 +54,7 @@ func Routers() *gin.Engine {
 	router.InitSmartStorageComLogRouter(ApiGroup)       //com记录
 	router.InitHkScanRouter(ApiGroup)                   //海康
 	router.InitSmartStorageSystemStatusListRouter(ApiGroup)
+	router.InitSSMountProductLogRouter(ApiGroup)
 	global.GVA_LOG.Info("router register success")
 	return Router
 }

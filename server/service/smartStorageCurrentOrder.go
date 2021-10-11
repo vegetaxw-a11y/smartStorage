@@ -4,6 +4,7 @@ import (
 	"gin-vue-admin/global"
 	"gin-vue-admin/model"
 	"gin-vue-admin/model/request"
+	"gin-vue-admin/model/response"
 )
 
 // @title    CreateSmartStorageCurrentOrder
@@ -82,10 +83,10 @@ func GetSmartStorageCurrentOrderInfoList(info request.SmartStorageCurrentOrderSe
 
 	// 创建db
 	db := global.GVA_DB.Model(&model.SmartStorageCurrentOrder{})
-	var smartStorageCurrentOrders []model.SmartStorageCurrentOrder
+	var smartStorageCurrentOrders []response.ResCurrentOrder
 	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error
-	err = db.Limit(limit).Offset(offset).Find(&smartStorageCurrentOrders).Error
+	err = db.Limit(limit).Offset(offset).Joins("LEFT JOIN sys_users ON sys_users.id=smart_storage_current_order.user_id").Find(&smartStorageCurrentOrders).Error
 	return err, smartStorageCurrentOrders, total
 }
 

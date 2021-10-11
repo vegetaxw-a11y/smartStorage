@@ -112,11 +112,22 @@ func upUpdateCabinetProduct(com string, command []string) {
 	for _, ssc := range ssclist {
 		_, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
 		boxNumStr := strings.Split(ssc.CabinetName, "-")[2]
-		sscp.ProductNumber = getBoxNumFromCommand(boxNumStr, command)
+		newNum := getBoxNumFromCommand(boxNumStr, command)
+		diffNum := newNum - sscp.ProductNumber
+		sscp.ProductNumber = newNum
+		var sspl model.SSMountProductLog
+		sspl.CabinetId = ssc.CabinetId
+		sspl.ProductId = sscp.ProductId
+		_, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
+		sspl.ProductName = ssp.ProductName
+		sspl.ProductNumber = diffNum
+		service.CreateSSMountProductLog(sspl)
+
 		// _, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
 		// sscp.Weight = ssp.ProductWeight * sscp.ProductNumber
 		service.UpdateCabinetProduct(&sscp)
 		SetLight(ssc.CabinetName, "30")
+		time.Sleep(time.Millisecond * 50)
 
 		//ssp.ProductNumber = sscp.ProductNumber
 		//service.UpdateSmartStorageProduct(&ssp)
@@ -160,6 +171,7 @@ func setCurrentOrderLight(lightCode string) {
 		cabinetList := strings.Split(ssco.CabinetList, ",")
 		for _, cabinetName := range cabinetList {
 			SetLight(cabinetName, lightCode)
+			time.Sleep(time.Millisecond * 50)
 		}
 
 	}

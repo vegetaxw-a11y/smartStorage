@@ -21,7 +21,7 @@
                     style="width: 100%"
                     tooltip-effect="dark">
 
-            <el-table-column label="订单时间">
+            <el-table-column label="批复时间">
               <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
             </el-table-column>
 
