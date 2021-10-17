@@ -114,7 +114,7 @@ export default {
     }, //这就是 一分钟
     getNextPage() {
       let totalPage = Math.ceil(this.total / this.pageAllSize)
-      if (totalPage == this.page) {
+      if (totalPage <= this.page) {
         this.page = 1
         this.pageSize = this.pageAllSize
         this.getTableData()
@@ -210,7 +210,7 @@ export default {
     this.DDDD()
     document.onkeydown = function (event) {
       var e = event || window.event || arguments.callee.caller.arguments[0]
-      if (e.keyCode == 79) {
+      if (e.keyCode == 49) {
         Message({ showClose: true, message: '开门', type: 'info' })
         findSmartStorageCurrentOrder({ orderId: 'opendoor' })
       }

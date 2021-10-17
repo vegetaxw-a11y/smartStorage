@@ -20,7 +20,7 @@ func upSetZero(com string, command []string) {
 	sscp.ProductNumber = 0
 	sscp.Weight = 0
 	service.UpdateCabinetProduct(&sscp)
-	SetLight(com+"-"+shelf+"-"+box, "32")
+	SetLight(com+"-"+shelf+"-"+box, "31")
 
 }
 
@@ -85,7 +85,7 @@ func upSetSingWeight(com string, command []string) {
 	// _, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
 
 	// if ssp.ProductWeight == hexstringToNumber(command[10]+command[9]+command[8]+command[7]) && ssp.PackageWeight == hexstringToNumber(command[14]+command[13]+command[12]+command[11]) {
-	SetLight(com+"-"+shelf+"-"+box, "32")
+	SetLight(com+"-"+shelf+"-"+box, "31")
 	// }
 	//ssp.ProductNumber = hexstringToNumber(command[10] + command[11])
 
@@ -151,9 +151,9 @@ func updatePassWeightCurrentOrder(com string, command []string) {
 	_, _, total := service.GetSmartStoragePassWeightStatusList(0)
 	if total == 0 {
 		if service.GetSystemStatus() == 303 {
-			setCurrentOrderLight("32")
+			setCurrentOrderLight("31")
 			OpenDoor(0)
-			time.Sleep(time.Second * 15)
+			time.Sleep(time.Second * 3)
 			CloseDoor(0)
 			service.SetSystemStatus(304)
 
@@ -253,7 +253,7 @@ func checkPassWeight(com string, command []string) {
 		if canPass {
 			service.SetSystemComments("货物取完，请通过自动门")
 			OpenDoor(0)
-			time.Sleep(time.Second * 15)
+			time.Sleep(time.Second * 3)
 			CloseDoor(0)
 			updateStorageByPassWeight(sspws)
 			updateOrderStatusByOrderId(sspws[0].OrderId)

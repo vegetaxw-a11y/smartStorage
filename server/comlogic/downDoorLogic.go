@@ -10,12 +10,12 @@ import (
 )
 
 var doorCommand = map[string]string{
-	"openDoor":       "01 05 00 00 FF 00 8C 3A",
+	"openDoor":       "01 05 00 00 FF 00 8C 3A", //"01 05 00 00 FF 00 8C 3A",
 	"closeDoor":      "01 05 00 00 00 00 CD CA",
 	"getDoorStatus":  "01 01 00 00 00 01 FD CA",
 	"getDoorStatusR": "01 01 01 03 11 89",
 	"openDoorR":      "01 05 00 00 FF 00 8C 3A",
-	"closeDoorR":     "01 05 00 01 FF 00 DD FA",
+	"closeDoorR":     "01 05 00 00 00 00 CD CA",
 }
 
 func sendDoorCommand(command string) (body string, err error) {

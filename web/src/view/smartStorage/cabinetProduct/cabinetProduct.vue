@@ -379,6 +379,7 @@ export default {
           message: '更新成功',
         })
       }
+      this.getTableData()
     },
     async enterDialog(productNumber) {
       let valid2

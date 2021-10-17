@@ -8,7 +8,6 @@ import (
 	"gin-vue-admin/model/request"
 	resp "gin-vue-admin/model/response"
 	"gin-vue-admin/service"
-	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -208,22 +207,23 @@ func FindSmartStorageCurrentOrder(c *gin.Context) {
 	var smartStorageCurrentOrder model.SmartStorageCurrentOrder
 	_ = c.ShouldBindQuery(&smartStorageCurrentOrder)
 	if smartStorageCurrentOrder.OrderId == "opendoor" {
-		comlogic.UpExitDoor()
+		go comlogic.UpExitDoor()
+		response.OkWithMessage("开门", c)
 		return
 	}
 	if smartStorageCurrentOrder.OrderId == "forceOpenDoor" {
 		comlogic.OpenDoor(0)
+		response.OkWithMessage("强制开门", c)
 		return
 	}
 	if smartStorageCurrentOrder.OrderId == "forceReset" {
 		comlogic.OutDoorReboot()
-		comlogic.OpenDoor(0)
-		time.Sleep(time.Second * 15)
-		comlogic.CloseDoor(0)
+		response.OkWithMessage("重置", c)
 		return
 	}
 	if smartStorageCurrentOrder.OrderId == "forceCloseDoor" {
 		comlogic.CloseDoor(0)
+		response.OkWithMessage("强制关门", c)
 		return
 	}
 	err, resmartStorageCurrentOrder := service.GetSmartStorageCurrentOrder(smartStorageCurrentOrder.ID)

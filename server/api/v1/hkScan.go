@@ -34,11 +34,13 @@ func CreateHkScan(c *gin.Context) {
 		if int(time.Now().Sub(ssss.UpdatedAt).Seconds()) > 7200 {
 			comlogic.OutDoorReboot()
 
-		} else {
+		} else if int(time.Now().Sub(ssss.UpdatedAt).Seconds()) > 3 {
 			// if ssss.SystemStatus != 101 || ssss.SystemStatus/200 != 2 {
 			comlogic.EnterScanFaceID(hkScan.ScanId)
 			// }
 
+		} else {
+			response.FailWithMessage("error", c)
 		}
 
 	}

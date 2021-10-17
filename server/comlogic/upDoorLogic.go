@@ -55,6 +55,7 @@ func EnterScanFaceID(scanID string) {
 				cabinetNameListStr := ""
 				for _, sscp := range sscps {
 					_, ssc := service.GetSmartStorageCabinetByCabinetID(sscp.CabinetId)
+					SetLight(ssc.CabinetName, "31")
 					cabinetNameListStr += ssc.CabinetName + ","
 				}
 				cabinetNameListStr = strings.Trim(cabinetNameListStr, ",")
@@ -81,7 +82,7 @@ func EnterScanFaceID(scanID string) {
 		}
 		//开关门
 		OpenDoor(0)
-		time.Sleep(time.Second * 15)
+		time.Sleep(time.Second * 3)
 		CloseDoor(0)
 	}
 
@@ -105,6 +106,7 @@ func InitCabinetProcessOne() {
 
 //OutDoorReboot 门外超时重启
 func OutDoorReboot() {
+	setCurrentOrderLight("30")
 	service.TruncateSmartStorageCurrentOrder()
 	service.TruncateSmartStoragePassWeight()
 	service.SetSystemStatus(101)
@@ -136,7 +138,7 @@ func UpExitDoor() {
 	if status == 201 || status == 101 { //防贼把101去掉
 		OutDoorReboot()
 		OpenDoor(0)
-		time.Sleep(time.Second * 15)
+		time.Sleep(time.Second * 3)
 		CloseDoor(0)
 	}
 

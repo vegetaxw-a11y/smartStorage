@@ -125,7 +125,7 @@ func sendCommand(com string, command string) (body string, err error) {
 	sscl.Isret = fmt.Sprintf("%02x", commandHex[5])
 	service.CreateSmartStorageComLog(sscl)
 
-	go tcpRecv(conn)
+	tcpRecv(conn)
 
 	return body, err
 
@@ -184,12 +184,8 @@ func turnOffLight(cabinetName string) {
 func SetLight(cabinetName string, light string) {
 
 	if light == "30" {
-		time.Sleep(time.Second * 2)
 		turnOffLight(cabinetName)
 	} else {
-
-		turnOffLight(cabinetName)
-		time.Sleep(time.Second * 2)
 		com, shelf, box := splitCabinetName(cabinetName)
 		retCommand := "35 "
 		retCommand += shelf + " "
@@ -280,23 +276,15 @@ func UpdateAllProd(reserv string, shelfID int) {
 		retCommand := "37 " + shelfRet + " " + precedure + " " + isret + " " + reserv + " 00 00 00 00"
 		retCommand = buildWholeCmd(retCommand)
 		sendCommand(COMret, retCommand)
-		_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(COMret, strconv.Itoa(shelfID))
-		for _, ssc := range ssclist {
-			SetLight(ssc.CabinetName, "31")
 
-		}
 	} else if reserv == "01" {
 		precedure = "31"
 		isret = "31"
-		_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(COMret, strconv.Itoa(shelfID))
 
 		retCommand := "37 " + shelfRet + " " + precedure + " " + isret + " " + reserv + " 00 00 00 00"
 		retCommand = buildWholeCmd(retCommand)
 		sendCommand(COMret, retCommand)
-		for _, ssc := range ssclist {
-			SetLight(ssc.CabinetName, "32")
 
-		}
 	} else if reserv == "02" {
 		precedure = "30"
 		isret = "31"
