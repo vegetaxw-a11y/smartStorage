@@ -154,9 +154,9 @@ func updatePassWeightCurrentOrder(com string, command []string) {
 		if service.GetSystemStatus() == 303 {
 			setCurrentOrderLight("31")
 			OpenDoor(0)
+			service.SetSystemStatus(304)
 			time.Sleep(time.Second * 3)
 			CloseDoor(0)
-			service.SetSystemStatus(304)
 
 		} else if service.GetSystemStatus() == 309 {
 			service.SetSystemStatus(304)
