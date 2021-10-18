@@ -37,7 +37,7 @@ func upCheckCabinetWeight(com string, command []string) {
 	_, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
 	if !(sscp.Weight*sscp.ProductNumber < weight+50 && sscp.Weight*sscp.ProductNumber > weight-50) {
 		service.SetSystemStatus(102)
-		service.SetSystemComments("COM1-" + shelf + "-" + box + "货物数量错误\n")
+		service.SetSystemComments(shelf + "-" + box + "货物数量错误\n")
 	}
 }
 
@@ -121,6 +121,7 @@ func upUpdateCabinetProduct(com string, command []string) {
 		_, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
 		sspl.ProductName = ssp.ProductName
 		sspl.ProductNumber = diffNum
+		sspl.PreNumber = sscp.ProductNumber
 		service.CreateSSMountProductLog(sspl)
 
 		// _, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
@@ -243,7 +244,7 @@ func checkPassWeight(com string, command []string) {
 
 			if sso.OrderNumber+value != productOld[key] {
 				_, ssp := service.GetSmartStorageProductByProductId(key)
-				Comments += ssp.ProductName + " 数量异常，系统重载中，请不要移动物品\r\n"
+				Comments += ssp.ProductName + " 数量异常 "
 				canPass = false
 			}
 

@@ -47,6 +47,10 @@ func CreateSmartStorageOrder(c *gin.Context) {
 func DeleteSmartStorageOrder(c *gin.Context) {
 	var smartStorageOrder model.SmartStorageOrder
 	_ = c.ShouldBindJSON(&smartStorageOrder)
+	if service.GetSystemStatus() != 101 {
+		response.FailWithMessage("删除失败，系统状态不正确", c)
+		return
+	}
 	err := service.DeleteSmartStorageOrder(smartStorageOrder)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("删除失败，%v", err), c)

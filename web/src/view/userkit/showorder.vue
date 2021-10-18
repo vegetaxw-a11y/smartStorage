@@ -14,16 +14,13 @@
         <el-main>
 
           <el-table :data="tableData"
+                    id="orderList"
                     @selection-change="handleSelectionChange"
                     border
                     ref="multipleTable"
                     stripe
                     style="width: 100%"
                     tooltip-effect="dark">
-
-            <el-table-column label="批复时间">
-              <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
-            </el-table-column>
 
             <el-table-column label="订单编号"
                              prop="orderId"></el-table-column>
@@ -33,9 +30,11 @@
 
             <el-table-column label="货品名称"
                              prop="productName"></el-table-column>
-            <el-table-column label="货架号"
-                             prop="cabinetList"></el-table-column>
-
+            <el-table-column label="货架号">
+              <template slot-scope="scope">
+                {{removeCom(scope.row.cabinetList)}}
+              </template>
+            </el-table-column>
             <el-table-column label="预定数"
                              prop="orderNumber"></el-table-column>
 
@@ -106,6 +105,9 @@ export default {
     },
   },
   methods: {
+    removeCom(text) {
+      return text.replace(/com-/gi, '')
+    },
     DDDD() {
       setInterval(
         this.getNextPage, //刷新页面
@@ -228,6 +230,9 @@ export default {
 </script>
 
 <style>
+#orderList .cell {
+  font-size: 25px;
+}
 #title {
   height: 100px;
   margin-top: -100px;

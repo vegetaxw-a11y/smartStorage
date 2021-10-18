@@ -49,8 +49,11 @@
                        prop="productName"
                        width="120"></el-table-column>
 
-      <el-table-column label="货物变更"
+      <el-table-column label="货物变更值"
                        prop="productNumber"
+                       width="120"></el-table-column>
+      <el-table-column label="变更前值"
+                       prop="preNumber"
                        width="120"></el-table-column>
 
       <!-- <el-table-column label="按钮组">

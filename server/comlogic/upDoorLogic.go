@@ -110,6 +110,7 @@ func OutDoorReboot() {
 	service.TruncateSmartStorageCurrentOrder()
 	service.TruncateSmartStoragePassWeight()
 	service.SetSystemStatus(101)
+	service.SetSystemComments("")
 }
 func allShelfSendInit() {
 

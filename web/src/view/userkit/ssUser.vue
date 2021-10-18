@@ -14,24 +14,18 @@
                      slot-scope="scope"
                      :percentage="getProgress(scope.row.systemStatus)"
                      :status="getProgressStatus(scope.row.systemStatus)"></el-progress> -->
-        <div slot-scope="scope">
-          <img src="@/assets/allow.png"
-               v-show=getProgressStatus(scope.row.systemStatus)
+        <template slot-scope="scope">
+          <img :src=getProgressStatus(scope.row.systemStatus)
                width="100">
-          <img src="@/assets/forbidden.png"
-               v-show=!getProgressStatus(scope.row.systemStatus)
-               width="100">
-        </div>
+        </template>
       </el-table-column>
       <el-table-column label="系统状态"
                        width="180">
         <template slot-scope="scope">
-
           {{getProgressText(scope.row.systemStatus)}}
         </template>
       </el-table-column>
-      <el-table-column label="提示"
-                       width="380">
+      <el-table-column label="提示">
         <template slot-scope="scope">
           {{scope.row.comments}}
         </template>
@@ -53,7 +47,8 @@ import {
 
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
-
+import forbidden from '@/assets/forbidden.png'
+import allow from '@/assets/allow.png'
 export default {
   name: 'SmartStorageSystemStatus',
   mixins: [infoList],
@@ -108,16 +103,16 @@ export default {
       return message
     },
     getProgressStatus(code) {
-      let message = true
+      let message = allow
       switch (code) {
         case 101:
-          message = true
+          message = allow
           break
         case 304:
-          message = true
+          message = forbidden
           break
         default:
-          message = false
+          message = allow
           break
       }
       return message
@@ -233,7 +228,7 @@ export default {
 }
 #tiptable .cell {
   text-align: center;
-  font-size: 30px;
-  line-height: 30px;
+  font-size: 25px;
+  line-height: 25px;
 }
 </style>

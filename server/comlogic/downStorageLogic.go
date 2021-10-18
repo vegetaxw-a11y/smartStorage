@@ -150,7 +150,6 @@ func SetZero(cabinetName string) {
 	//
 
 	sendCommand(com, retCommand)
-	SetLight(cabinetName, "31")
 
 }
 
@@ -166,7 +165,6 @@ func Set1000(cabinetName string) {
 	//
 
 	sendCommand(com, retCommand)
-	SetLight(cabinetName, "31")
 
 }
 func turnOffLight(cabinetName string) {
