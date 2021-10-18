@@ -1,5 +1,6 @@
 <template>
   <div>
+
     <el-container>
       <el-aside width="200px">
         <div><img src="@/assets/logo_login.png"
@@ -209,6 +210,8 @@ export default {
   },
   created() {
     this.getTableData()
+
+    // audio.play()
     this.DDDD()
     document.onkeydown = function (event) {
       var e = event || window.event || arguments.callee.caller.arguments[0]

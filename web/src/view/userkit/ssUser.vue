@@ -1,6 +1,15 @@
 <template>
   <div>
-
+    <audio preload
+           :src=warnmusic
+           id="warnmu"
+           controls="controls"
+           hidden></audio>
+    <audio preload
+           :src=succmusic
+           id="succmu"
+           controls="controls"
+           hidden></audio>
     <el-table :data="tableData"
               id="tiptable"
               @selection-change="handleSelectionChange"
@@ -49,12 +58,16 @@ import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
 import forbidden from '@/assets/forbidden.png'
 import allow from '@/assets/allow.png'
+import warnmusic from '@/assets/warn.mp3'
+import succmusic from '@/assets/succ.mp3'
 export default {
   name: 'SmartStorageSystemStatus',
   mixins: [infoList],
 
   data() {
     return {
+      warnmusic: warnmusic,
+      succmusic: succmusic,
       listApi: getSmartStorageSystemStatusList,
       dialogFormVisible: false,
       visible: false,
@@ -86,22 +99,6 @@ export default {
     },
   },
   methods: {
-    getProgress(code) {
-      let message = 0
-      switch (code) {
-        case 101:
-          message = 100
-          break
-        case 304:
-          message = 60
-          break
-
-        default:
-          message = 30
-          break
-      }
-      return message
-    },
     getProgressStatus(code) {
       let message = allow
       switch (code) {
@@ -109,27 +106,31 @@ export default {
           message = allow
           break
         case 304:
-          message = forbidden
+          message = allow
           break
         default:
-          message = allow
+          message = forbidden
           break
       }
       return message
     },
     getProgressText(code) {
-      let message = ''
-      switch (code) {
-        case 101:
-          message = '正常'
-          break
-        case 304:
-          message = '请取货物'
-          break
-        default:
-          message = '系统运行中，请勿操作'
-          break
+      let message = '系统运行中，请勿操作'
+      var warnaudio = document.getElementById('warnmu')
+      if (code == 101) {
+        return '正常'
+      } else if (code == 304) {
+        return '请取货物'
+      } else if (Math.floor(code / 100) == 2) {
+        return '管理员理货'
+      } else if (code == 306) {
+        warnaudio.play()
+        return '数量错误'
+      } else if (code == 102) {
+        warnaudio.play()
+        return '上一用户取货后数量异常，请联系管理员'
       }
+
       return message
     },
     DDDD() {
