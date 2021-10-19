@@ -26,8 +26,8 @@
             <el-table-column label="订单编号"
                              prop="orderId"></el-table-column>
 
-            <el-table-column label="用户编号"
-                             prop="userId"></el-table-column>
+            <el-table-column label="用户名"
+                             prop="nickName"></el-table-column>
 
             <el-table-column label="货品名称"
                              prop="productName"></el-table-column>

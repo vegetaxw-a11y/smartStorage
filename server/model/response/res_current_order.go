@@ -4,5 +4,5 @@ import "gin-vue-admin/model"
 
 type ResCurrentOrder struct {
 	model.SmartStorageCurrentOrder
-	userName string `json:"userName" form:"userName" `
+	NickName string `json:"nickName" form:"nickName" gorm:"column:nick_name;"`
 }

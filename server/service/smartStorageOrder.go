@@ -158,7 +158,7 @@ func GetAllOrderList(info request.SmartStorageOrderSearch) (err error, list inte
 	var smartStorageOrders []model.SmartStorageOrder
 	db := global.GVA_DB.Order(" order_status,created_at desc").Model(&model.SmartStorageOrder{})
 	// 创建db
-	//db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
+	// db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
 
 	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error

@@ -246,14 +246,7 @@ func GetSmartStorageCurrentOrderList(c *gin.Context) {
 	var pageInfo request.SmartStorageCurrentOrderSearch
 	_ = c.ShouldBindQuery(&pageInfo)
 
-	// if pageInfo.PageSize == 999 {
-	// 	pageInfo.PageSize = 10
-	// 	comlogic.UpExitDoor()
-	// }
-	// if pageInfo.PageSize == 99 {
-	// 	pageInfo.PageSize = 10
-	// 	comlogic.EnterScanFaceID("1")
-	// }
+
 	err, list, total := service.GetSmartStorageCurrentOrderInfoList(pageInfo)
 
 	if err != nil {
