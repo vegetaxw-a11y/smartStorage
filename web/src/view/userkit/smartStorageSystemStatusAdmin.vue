@@ -3,6 +3,19 @@
     <el-row>
       <el-popover placement="top"
                   width="160">
+        <p>确定管理员操作吗？</p>
+        <div style="text-align: right; margin: 0">
+
+          <el-button size="mini"
+                     @click="forceOpenDoor()"
+                     type="primary">确定</el-button>
+        </div>
+        <el-button slot="reference"
+                   size="mini"
+                   type="danger">管理状态</el-button>
+      </el-popover>
+      <el-popover placement="top"
+                  width="160">
         <p>确定强制开门吗？</p>
         <div style="text-align: right; margin: 0">
 
@@ -13,6 +26,19 @@
         <el-button slot="reference"
                    size="mini"
                    type="danger">强制开门</el-button>
+      </el-popover>
+      <el-popover placement="top"
+                  width="160">
+        <p>确定强制关门吗？</p>
+        <div style="text-align: right; margin: 0">
+
+          <el-button size="mini"
+                     @click="forceCloseDoor()"
+                     type="primary">确定</el-button>
+        </div>
+        <el-button slot="reference"
+                   size="mini"
+                   type="danger">强制关门</el-button>
       </el-popover>
       <el-popover placement="top"
                   width="160">
@@ -113,9 +139,17 @@ export default {
     },
   },
   methods: {
+    forceAdmin() {
+      Message({ showClose: true, message: '管理状态', type: 'info' })
+      findSmartStorageCurrentOrder({ orderId: 'forceAdmin' })
+    },
     forceOpenDoor() {
       Message({ showClose: true, message: '强制开门', type: 'info' })
       findSmartStorageCurrentOrder({ orderId: 'forceOpenDoor' })
+    },
+    forceCloseDoor() {
+      Message({ showClose: true, message: '强制关门', type: 'info' })
+      findSmartStorageCurrentOrder({ orderId: 'forceCloseDoor' })
     },
     forceReset() {
       Message({ showClose: true, message: '重置系统状态', type: 'info' })

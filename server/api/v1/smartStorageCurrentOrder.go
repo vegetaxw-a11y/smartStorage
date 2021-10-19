@@ -211,6 +211,11 @@ func FindSmartStorageCurrentOrder(c *gin.Context) {
 		response.OkWithMessage("开门", c)
 		return
 	}
+	if smartStorageCurrentOrder.OrderId == "forceAdmin" {
+		service.SetSystemStatus(201)
+		response.OkWithMessage("管理状态", c)
+		return
+	}
 	if smartStorageCurrentOrder.OrderId == "forceOpenDoor" {
 		comlogic.OpenDoor(0)
 		response.OkWithMessage("强制开门", c)
@@ -245,7 +250,6 @@ func FindSmartStorageCurrentOrder(c *gin.Context) {
 func GetSmartStorageCurrentOrderList(c *gin.Context) {
 	var pageInfo request.SmartStorageCurrentOrderSearch
 	_ = c.ShouldBindQuery(&pageInfo)
-
 
 	err, list, total := service.GetSmartStorageCurrentOrderInfoList(pageInfo)
 
