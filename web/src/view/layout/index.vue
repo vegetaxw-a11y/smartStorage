@@ -38,7 +38,7 @@
                 <Screenfull class="screenfull"></Screenfull>
                 <el-dropdown>
                   <span class="el-dropdown-link">
-                    <img :src="userInfo.headerImg"
+                    <img :src=getHeadImg(userInfo.headerImg)
                          height="30"
                          width="30" />
                     {{userInfo.title}}
@@ -124,6 +124,7 @@ import Aside from '@/view/layout/aside'
 import HistoryComponent from '@/view/layout/aside/historyComponent/history'
 import Screenfull from '@/view/layout/screenfull'
 import Search from '@/view/layout/search/search'
+import avatar from '@/assets/avatar.png'
 import { mapGetters, mapActions } from 'vuex'
 import { changePassword } from '@/api/user'
 export default {
@@ -171,6 +172,13 @@ export default {
     Search,
   },
   methods: {
+    getHeadImg(img) {
+      if (img == '') {
+        return avatar
+      } else {
+        return img
+      }
+    },
     ...mapActions('user', ['LoginOut']),
     totalCollapse() {
       this.isCollapse = !this.isCollapse
