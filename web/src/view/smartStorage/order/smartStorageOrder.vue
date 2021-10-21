@@ -56,6 +56,7 @@
 
         <template slot-scope="scope">
           <el-input-number placeholder="计数器"
+                           id="ordernum"
                            v-model=scope.row.orderNumber
                            @change="updateCart(scope.row)"
                            :min=0></el-input-number>
@@ -310,4 +311,7 @@ export default {
 </script>
 
 <style>
+#ordernum .el-input input {
+  height: 40px;
+}
 </style>

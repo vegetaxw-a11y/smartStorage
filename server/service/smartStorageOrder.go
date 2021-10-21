@@ -93,6 +93,10 @@ func UpdateSmartStorageOrderStatus(smartStorageOrder *model.SmartStorageOrder) (
 	err = global.GVA_DB.Model(smartStorageOrder).Exec("UPDATE `smart_storage_order` SET `order_status` = ?, `updated_at` = ? WHERE `smart_storage_order`.`deleted_at` IS NULL AND `smart_storage_order`.`id` = ?", smartStorageOrder.OrderStatus, time.Now(), smartStorageOrder.ID).Error
 	return err
 }
+func UpdateSmartStorageOrderNumber(smartStorageOrder *model.SmartStorageOrder) (err error) {
+	err = global.GVA_DB.Model(smartStorageOrder).Exec("UPDATE `smart_storage_order` SET `order_number`=?, `updated_at` = ? WHERE `smart_storage_order`.`deleted_at` IS NULL AND `smart_storage_order`.`id` = ?", smartStorageOrder.OrderNumber, time.Now(), smartStorageOrder.ID).Error
+	return err
+}
 
 // @title    GetSmartStorageOrder
 // @description   get the info of a SmartStorageOrder

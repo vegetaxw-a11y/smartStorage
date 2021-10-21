@@ -122,13 +122,13 @@ func UpdateCabinetProduct(c *gin.Context) {
 	} else {
 		systemStatus := service.GetSystemStatus()
 		//清零
-		if sscp.ProductNumber == 0 {
+		if sscp.ProductNumber == 1001 {
 
 			if systemStatus == 201 {
 				service.SetSystemStatus(202)
 				comlogic.SetZero(ssc.CabinetName)
-				response.OkWithMessage("更新成功", c)
 				service.SetSystemStatus(201)
+				response.OkWithMessage("更新成功", c)
 				return
 			}
 
@@ -138,8 +138,9 @@ func UpdateCabinetProduct(c *gin.Context) {
 			if systemStatus == 201 {
 				service.SetSystemStatus(203)
 				comlogic.Set1000(ssc.CabinetName)
-				response.OkWithMessage("更新成功", c)
+
 				service.SetSystemStatus(201)
+				response.OkWithMessage("更新成功", c)
 				return
 			}
 		} else if sscp.ProductNumber > 0 {

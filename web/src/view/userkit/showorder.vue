@@ -2,10 +2,11 @@
   <div>
 
     <el-container>
-      <el-aside width="200px">
+      <el-aside width="280px">
         <div><img src="@/assets/logo_login.png"
                id="logo"></div>
         <div id="title">南通电网无人仓</div>
+        <div id="title2">管理员电话 1338888888</div>
       </el-aside>
 
       <el-container>
@@ -234,13 +235,19 @@ export default {
 
 <style>
 #orderList .cell {
-  font-size: 25px;
+  font-size: 40px;
+  line-height: 40px;
 }
 #title {
-  height: 100px;
-  margin-top: -100px;
+  line-height: 35px;
   color: #fff;
-  font-size: 20px;
+  font-size: 35px;
+}
+#title2 {
+  line-height: 40px;
+  margin-top: 70px;
+  color: #fff;
+  font-size: 35px;
 }
 #logo {
   width: 100px;
@@ -252,14 +259,14 @@ export default {
   background-color: #e9eef3;
   color: var(--el-text-color-primary);
   text-align: center;
-  margin-left: 200px;
+  margin-left: 280px;
   /* line-height: 60px; */
 }
 .el-aside {
   background-color: #d3dce6;
   color: var(--el-text-color-primary);
   text-align: center;
-  line-height: 200px;
+  line-height: 280px;
 }
 
 .el-main {
@@ -267,7 +274,7 @@ export default {
   color: var(--el-text-color-primary);
   text-align: center;
 
-  margin-left: 200px;
+  margin-left: 280px;
 }
 
 body > .el-container {

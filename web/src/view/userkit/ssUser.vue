@@ -29,14 +29,15 @@
         </template>
       </el-table-column>
       <el-table-column label="系统状态"
-                       width="180">
+                       width="220">
         <template slot-scope="scope">
           {{getProgressText(scope.row.systemStatus)}}
         </template>
       </el-table-column>
       <el-table-column label="提示">
-        <template slot-scope="scope">
-          {{scope.row.comments}}
+        <template slot-scope="scope"
+                  class="eqw">
+          <span class="redfont">{{scope.row.comments}}</span>
         </template>
       </el-table-column>
     </el-table>
@@ -229,7 +230,11 @@ export default {
 }
 #tiptable .cell {
   text-align: center;
-  font-size: 25px;
-  line-height: 25px;
+  font-size: 40px;
+  line-height: 40px;
+  text-overflow: unset;
+}
+.redfont {
+  color: darkred;
 }
 </style>

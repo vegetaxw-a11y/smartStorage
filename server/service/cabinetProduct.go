@@ -130,7 +130,7 @@ func GetCabinetProductInfoListLowNumber(info request.CabinetProductSearch) (err 
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
 	// 创建db
-	db := global.GVA_DB.Model(&model.CabinetProduct{}).Where("product_number < ?", 5)
+	db := global.GVA_DB.Model(&model.CabinetProduct{}).Where("product_number < ?", 5).Order("product_number")
 	var sscps []model.CabinetProduct
 	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error

@@ -38,7 +38,7 @@ func upCheckCabinetWeight(com string, command []string) {
 	if err != nil {
 		return
 	}
-	if !(sscp.Weight*sscp.ProductNumber < weight+50 && sscp.Weight*sscp.ProductNumber > weight-50) {
+	if !(sscp.Weight*sscp.ProductNumber < weight+10 && sscp.Weight*sscp.ProductNumber > weight-10) {
 		service.SetSystemStatus(102)
 
 		service.SetSystemComments(service.GetSystemComments() + " " + shelf + "-" + box + "货物数量错误\n")

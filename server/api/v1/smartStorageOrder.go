@@ -109,6 +109,16 @@ func UpdateSmartStorageOrderStatus(c *gin.Context) {
 			service.UpdateSmartStorageOrderStatus(&sso)
 		}
 		response.OkWithMessage("更新成功", c)
+		return
+	}
+	if smartStorageOrder.OrderStatus == 3 {
+		if smartStorageOrder.OrderNumber < 1 {
+			response.FailWithMessage("数量不能为负数和0", c)
+			return
+		}
+		service.UpdateSmartStorageOrderNumber(&smartStorageOrder)
+		response.OkWithMessage("更新成功", c)
+		return
 	}
 	err := service.UpdateSmartStorageOrderStatus(&smartStorageOrder)
 	if err != nil {

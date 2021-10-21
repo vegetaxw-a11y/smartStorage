@@ -174,7 +174,7 @@
       </el-form>
       <el-row>
         <el-button type="danger"
-                   @click="enterDialog(0)">归零</el-button>
+                   @click="enterDialog(1001)">归零</el-button>
         <el-button type="danger"
                    @click="enterDialog(1000)">1KG校准</el-button>
       </el-row>
@@ -384,8 +384,8 @@ export default {
         if (!valid) return
       })
       if (valid2) {
-        if (productNumber == 0) {
-          this.formData.productNumber = 0
+        if (productNumber == 1001) {
+          this.formData.productNumber = 1001
         } else if (productNumber == 1000) {
           this.formData.productNumber = 1000
         }
@@ -406,6 +406,12 @@ export default {
             type: 'success',
             message: '创建/更改成功',
           })
+
+          if (productNumber >= 1000) {
+            this.$refs['elForm'].resetFields()
+            this.formData.weight = 0
+            return
+          }
           this.closeDialog()
           //   this.formData.productNumber
           this.init()

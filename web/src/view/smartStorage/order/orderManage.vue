@@ -25,7 +25,7 @@
       </el-table-column>
       <el-table-column label="订单编号"
                        prop="orderId"
-                       width="180"></el-table-column>
+                       width="120"></el-table-column>
 
       <el-table-column label="用户昵称"
                        prop="SysUser.nickName"
@@ -34,13 +34,22 @@
                        prop="SmartStorageProduct.productName"
                        width="120"></el-table-column>
       <el-table-column label="数量"
-                       prop="orderNumber"
-                       width="120"></el-table-column>
+                       width="280">
+        <template slot-scope="scope">
+          <el-input-number v-model="scope.row.orderNumber"
+                           id="ordernum"></el-input-number>
+          <el-button @click="changeOrder(scope.row)"
+                     size="mini"
+                     :disabled="scope.row.orderStatus=='10'"
+                     type="primary">修改</el-button>
+        </template>
+
+      </el-table-column>
       <el-table-column label="订单状态"
                        sortable
                        :formatter="formatStatus"
                        prop="orderStatus"
-                       width="120"></el-table-column>
+                       width="200"></el-table-column>
       <el-table-column label="操作"
                        width="320">
         <template slot-scope="scope">
@@ -145,6 +154,18 @@ export default {
         this.getTableData()
       }
     },
+    async changeOrder(val) {
+      let res
+      val.orderStatus = 3
+      res = await updateSmartStorageOrderStatus(val)
+      if (res.code == 0) {
+        this.$message({
+          type: 'success',
+          message: '更改成功',
+        })
+        this.getTableData()
+      }
+    },
     async passAllOrder(val) {
       let res
       val.orderStatus = 999
@@ -193,3 +214,8 @@ export default {
   },
 }
 </script>
+<style>
+#ordernum .el-input input {
+  height: 40px;
+}
+</style>
