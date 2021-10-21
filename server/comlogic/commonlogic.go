@@ -141,7 +141,8 @@ func cabinetMinus30(cabinetNum string) string {
 	return strconv.Itoa(cnum)
 }
 func boxSToHex(boxNum string) string {
-
+	boxInt, _ := strconv.Atoi(boxNum)
+	boxNum = intToHexString(boxInt)
 	cnum := strings.Trim(hexAddPreZeroRerverse(boxNum, 1), " ")
 	return cnum
 }

@@ -30,7 +30,7 @@ func CreateSmartStorageOrder(smartStorageOrderListReq request.SmartStorageOrderL
 			for _, bssp := range bssps {
 				total_bssp += bssp.OrderNumber
 			}
-			if sso.OrderNumber > ssp.ProductNumber+total_bssp {
+			if sso.OrderNumber+total_bssp > ssp.ProductNumber {
 				canOrder = false
 				break
 			}
@@ -90,7 +90,7 @@ func UpdateSmartStorageOrder(smartStorageOrder *model.SmartStorageOrder) (err er
 	return err
 }
 func UpdateSmartStorageOrderStatus(smartStorageOrder *model.SmartStorageOrder) (err error) {
-	err = global.GVA_DB.Model(smartStorageOrder).Update("order_status", smartStorageOrder.OrderStatus).Error
+	err = global.GVA_DB.Model(smartStorageOrder).Exec("UPDATE `smart_storage_order` SET `order_status` = ?, `updated_at` = ? WHERE `smart_storage_order`.`deleted_at` IS NULL AND `smart_storage_order`.`id` = ?", smartStorageOrder.OrderStatus, time.Now(), smartStorageOrder.ID).Error
 	return err
 }
 

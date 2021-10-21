@@ -30,10 +30,10 @@
       <el-table-column label="图片"
                        width="180">
         <template slot-scope="scope">
-          <img width="40"
+          <img width="80"
                v-if="scope.row.productImgUrl!=''"
                :src=scope.row.productImgUrl />
-          <img width="40"
+          <img width="80"
                v-else
                src="@/assets/goods.png" />
         </template>
@@ -47,9 +47,9 @@
                        prop="productDescription"
                        width="120"></el-table-column>
 
-      <el-table-column label="物料编码"
+      <el-table-column label="产品总数"
                        sortable
-                       prop="productId"
+                       prop="productNumber"
                        width="120"></el-table-column>
 
       <el-table-column label="预定数量">
@@ -84,7 +84,7 @@
                 tooltip-effect="dark">
         <el-table-column label="图片"
                          width="120">
-          <template slot-scope="scope"><img width="40"
+          <template slot-scope="scope"><img width="80"
                  v-if="scope.row.productImgUrl!=''"
                  :src=scope.row.SmartStorageProduct.productImgUrl /></template>
         </el-table-column>
@@ -133,7 +133,8 @@
                 tooltip-effect="dark">
         <el-table-column label="图片"
                          width="180">
-          <template slot-scope="scope"><img :src=scope.row.productImgUrl /></template>
+          <template slot-scope="scope"><img width="80"
+                 :src=scope.row.productImgUrl /></template>
         </el-table-column>
         <el-table-column label="货名"
                          prop="productName"
@@ -200,6 +201,7 @@ export default {
       cartData: [],
       orderData: [],
       formData: [],
+      pageSize: 100,
     }
   },
   filters: {},

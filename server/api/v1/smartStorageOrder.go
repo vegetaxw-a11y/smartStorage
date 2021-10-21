@@ -107,9 +107,8 @@ func UpdateSmartStorageOrderStatus(c *gin.Context) {
 		for _, sso := range ssos {
 			sso.OrderStatus = 0
 			service.UpdateSmartStorageOrderStatus(&sso)
-			response.OkWithMessage("更新成功", c)
-			return
 		}
+		response.OkWithMessage("更新成功", c)
 	}
 	err := service.UpdateSmartStorageOrderStatus(&smartStorageOrder)
 	if err != nil {

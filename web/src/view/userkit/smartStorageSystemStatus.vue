@@ -14,8 +14,7 @@
           {{scope.row.comments2}}
         </template>
       </el-table-column>
-      <el-table-column label="提示"
-                       width="180">
+      <el-table-column label="提示">
         <template slot-scope="scope">{{scope.row.comments}}</template>
       </el-table-column>
 

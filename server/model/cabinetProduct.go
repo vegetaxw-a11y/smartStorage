@@ -9,9 +9,9 @@ import (
 type CabinetProduct struct {
 	gorm.Model
 	CabinetId           int                 `json:"cabinetId" form:"cabinetId" gorm:"column:cabinet_id;comment:'';type:int(11)"`
-	SmartStorageCabinet SmartStorageCabinet `gorm:"ForeignKey:CabinetId;AssociationForeignKey:CabinetId"`
+	SmartStorageCabinet SmartStorageCabinet `gorm:"ForeignKey:CabinetId;AssociationForeignKey:CabinetId;association_autoupdate:false;association_autocreate:false"`
 	ProductId           string              `json:"productId" form:"productId" gorm:"column:product_id;comment:'';type:varchar(255)"`
-	SmartStorageProduct SmartStorageProduct `gorm:"ForeignKey:ProductId;AssociationForeignKey:ProductId"`
+	SmartStorageProduct SmartStorageProduct `gorm:"ForeignKey:ProductId;AssociationForeignKey:ProductId;association_autoupdate:false;association_autocreate:false"`
 	Weight              int                 `json:"weight" form:"weight" gorm:"column:weight;comment:'';type:int(11)"`
 	ProductNumber       int                 `json:"productNumber" form:"productNumber" gorm:"column:product_number;comment:'';type:int(11)"`
 }

@@ -9,7 +9,7 @@ import (
 type SmartStorageMonitor struct {
 	gorm.Model
 	OrderId           string            `json:"orderId" form:"orderId" gorm:"column:order_id;comment:'';type:varchar(255)"`
-	SmartStorageOrder SmartStorageOrder `gorm:"ForeignKey:OrderId;AssociationForeignKey:OrderId"`
+	SmartStorageOrder SmartStorageOrder `gorm:"ForeignKey:OrderId;AssociationForeignKey:OrderId;association_autoupdate:false;association_autocreate:false"`
 	CabinetId         int               `json:"cabinetId" form:"cabinetId" gorm:"column:cabinet_id;comment:'';type:int(11)"`
 	MonitorImg        string            `json:"monitorImg" form:"monitorImg" gorm:"column:monitor_img;comment:'';type:varchar(2000)"`
 	ItemNumber        int               `json:"itemNumber" form:"itemNumber" gorm:"column:item_number;comment:'';type:int(11)"`

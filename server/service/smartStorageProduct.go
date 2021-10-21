@@ -104,8 +104,8 @@ func GetSmartStorageProductInfoValidList(info request.SmartStorageProductSearch)
 		whereStr = "WHERE p.product_name='" + productName + "'"
 	}
 	// 创建db
-	err = global.GVA_DB.Raw("SELECT p.* FROM `smart_storage_product` p  JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" LIMIT ?,?", offset, limit).Count(&total).Error
-	err = global.GVA_DB.Raw("SELECT p.* FROM `smart_storage_product` p  JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" LIMIT ?,?", offset, limit).Scan(&smartStorageProducts).Error
+	err = global.GVA_DB.Raw("SELECT DIStinct p.* FROM `smart_storage_product` p RIGHT JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" LIMIT ?,?", offset, limit).Count(&total).Error
+	err = global.GVA_DB.Raw("SELECT DIStinct p.* FROM `smart_storage_product` p RIGHT  JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" LIMIT ?,?", offset, limit).Scan(&smartStorageProducts).Error
 
 	return err, smartStorageProducts, total
 }

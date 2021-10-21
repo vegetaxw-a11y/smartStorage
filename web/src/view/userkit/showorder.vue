@@ -107,7 +107,7 @@ export default {
   },
   methods: {
     removeCom(text) {
-      return text.replace(/com-/gi, '')
+      return text.replace(/com1-/gi, '')
     },
     DDDD() {
       setInterval(

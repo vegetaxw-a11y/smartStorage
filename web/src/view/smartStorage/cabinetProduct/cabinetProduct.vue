@@ -68,10 +68,6 @@
               tooltip-effect="dark">
       <el-table-column type="selection"
                        width="55"></el-table-column>
-      <el-table-column label="日期"
-                       width="180">
-        <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
-      </el-table-column>
 
       <el-table-column label="货柜ID"
                        prop="cabinetId"
@@ -207,7 +203,7 @@ import {
 } from '@/api/cabinetProduct' //  此处请自行替换地址
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
-import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatus'
+import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatusAdmin'
 
 export default {
   name: 'CabinetProduct',
@@ -289,7 +285,7 @@ export default {
     //条件搜索前端看此方法
     onSubmit() {
       this.page = 1
-      this.pageSize = 10
+      this.pageSize = 100
       this.getTableData()
     },
     updateAll() {
@@ -411,9 +407,11 @@ export default {
             message: '创建/更改成功',
           })
           this.closeDialog()
+          //   this.formData.productNumber
           this.init()
         }
         this.$refs['elForm'].resetFields()
+        this.formData.weight = 0
       }
     },
     openDialog() {
@@ -442,6 +440,8 @@ export default {
           })
         })
       }
+      this.page = 1
+      this.pageSize = 100
       await this.getTableData()
     },
   },

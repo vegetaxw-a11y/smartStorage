@@ -1,40 +1,7 @@
 <template>
   <div>
     <ssss></ssss>
-    <el-row>
-      <el-col :span="24">货物低报警</el-col>
-    </el-row>
 
-    <el-table :data="tableDataProduct"
-              border
-              ref="
-              multipleTable"
-              stripe
-              row-class-name="dangerit"
-              style="width: 100%"
-              tooltip-effect="dark">
-
-      <el-table-column label="货柜编号"
-                       prop="SmartStorageCabinet.cabinetName"
-                       width="180"></el-table-column>
-
-      <el-table-column label="货物名称"
-                       prop="SmartStorageProduct.productName"
-                       width="120"></el-table-column>
-      <el-table-column label="货物数量"
-                       prop="productNumber"
-                       width="120"></el-table-column>
-
-    </el-table>
-    <el-pagination :current-page="pageProduct"
-                   :page-size="pageSizeProduct"
-                   :page-sizes="[10,50,100]"
-                   :style="{float:'right',padding:'20px'}"
-                   :total="totalProduct"
-                   @current-change="handleCurrentChangeProduct"
-                   @size-change="handleSizeChangeProduct"
-                   layout="total, sizes, prev, pager, next, jumper">
-    </el-pagination>
     <el-row>
       <el-col :span="24">我的订单</el-col>
     </el-row>
@@ -87,6 +54,40 @@
                    :total="total"
                    @current-change="handleCurrentChange"
                    @size-change="handleSizeChange"
+                   layout="total, sizes, prev, pager, next, jumper">
+    </el-pagination>
+    <el-row>
+      <el-col :span="24">货物低报警</el-col>
+    </el-row>
+
+    <el-table :data="tableDataProduct"
+              border
+              ref="
+              multipleTable"
+              stripe
+              row-class-name="dangerit"
+              style="width: 100%"
+              tooltip-effect="dark">
+
+      <el-table-column label="货柜编号"
+                       prop="SmartStorageCabinet.cabinetName"
+                       width="180"></el-table-column>
+
+      <el-table-column label="货物名称"
+                       prop="SmartStorageProduct.productName"
+                       width="120"></el-table-column>
+      <el-table-column label="货物数量"
+                       prop="productNumber"
+                       width="120"></el-table-column>
+
+    </el-table>
+    <el-pagination :current-page="pageProduct"
+                   :page-size="pageSizeProduct"
+                   :page-sizes="[10,50,100]"
+                   :style="{float:'right',padding:'20px'}"
+                   :total="totalProduct"
+                   @current-change="handleCurrentChangeProduct"
+                   @size-change="handleSizeChangeProduct"
                    layout="total, sizes, prev, pager, next, jumper">
     </el-pagination>
   </div>

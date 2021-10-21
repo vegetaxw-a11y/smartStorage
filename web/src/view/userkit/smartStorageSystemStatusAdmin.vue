@@ -7,7 +7,7 @@
         <div style="text-align: right; margin: 0">
 
           <el-button size="mini"
-                     @click="forceOpenDoor()"
+                     @click="forceAdmin()"
                      type="primary">确定</el-button>
         </div>
         <el-button slot="reference"

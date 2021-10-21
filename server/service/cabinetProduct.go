@@ -119,7 +119,7 @@ func GetCabinetProductInfoList(info request.CabinetProductSearch) (err error, li
 	var sscps []model.CabinetProduct
 	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error
-	err = db.Limit(limit).Offset(offset).Find(&sscps).Error
+	err = db.Limit(limit).Offset(offset).Order("cabinet_id").Find(&sscps).Error
 	for index, _ := range sscps {
 		global.GVA_DB.Model(&sscps[index]).Related(&sscps[index].SmartStorageProduct, "SmartStorageProduct")
 		global.GVA_DB.Model(&sscps[index]).Related(&sscps[index].SmartStorageCabinet, "SmartStorageCabinet")

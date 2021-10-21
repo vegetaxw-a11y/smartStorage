@@ -34,10 +34,14 @@ func upCheckCabinetWeight(com string, command []string) {
 	weightString := command[9] + command[8] + command[7] + command[6]
 
 	weight := hexstringToNumber(weightString)
-	_, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	err, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	if err != nil {
+		return
+	}
 	if !(sscp.Weight*sscp.ProductNumber < weight+50 && sscp.Weight*sscp.ProductNumber > weight-50) {
 		service.SetSystemStatus(102)
-		service.SetSystemComments(shelf + "-" + box + "货物数量错误\n")
+
+		service.SetSystemComments(service.GetSystemComments() + " " + shelf + "-" + box + "货物数量错误\n")
 	}
 }
 
@@ -56,12 +60,13 @@ func upSetFirstProd(com string, command []string) {
 
 	singleWeight := weight / prodNum
 	_, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
-	sscp.ProductNumber = prodNum
+	sscp.ProductNumber = 0
 	sscp.Weight = singleWeight
 	service.UpdateCabinetProduct(&sscp)
 	_, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
 	ssp.ProductWeight = singleWeight
 	ssp.PackageWeight = 0
+	ssp.ProductNumber = 0
 	service.UpdateSmartStorageProduct(&ssp)
 	_, ssc := service.GetSmartStorageCabinetByCabinetID(sscp.CabinetId)
 
@@ -97,6 +102,12 @@ func upPrepareCabinetPruduct(com string, command []string) {
 	if status != "5a" && status != "31" {
 		return
 	}
+	shelf, _ := getCabinetAttr(command)
+	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
+	for _, ssc := range ssclist {
+		SetLight(ssc.CabinetName, "31")
+		time.Sleep(time.Millisecond * 50)
+	}
 	service.SetSystemStatus(204)
 }
 
@@ -119,10 +130,14 @@ func upUpdateCabinetProduct(com string, command []string) {
 		sspl.CabinetId = ssc.CabinetId
 		sspl.ProductId = sscp.ProductId
 		_, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
+
 		sspl.ProductName = ssp.ProductName
 		sspl.ProductNumber = diffNum
 		sspl.PreNumber = sscp.ProductNumber
 		service.CreateSSMountProductLog(sspl)
+		//check it tmr
+		ssp.ProductNumber += diffNum
+		service.UpdateSmartStorageProduct(&ssp)
 
 		// _, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
 		// sscp.Weight = ssp.ProductWeight * sscp.ProductNumber
@@ -279,8 +294,12 @@ func checkPassWeight(com string, command []string) {
 func updateStorageByPassWeight(sspws []model.SmartStoragePassWeight) {
 	for _, sspw := range sspws {
 		_, sscp := service.GetCabinetProductByCabinetId(sspw.CabinetId)
+		preNumber := sscp.ProductNumber
 		sscp.ProductNumber = sspw.ProductNewNumber
 		service.UpdateCabinetProduct(&sscp)
+		_, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
+		ssp.ProductNumber -= preNumber - sscp.ProductNumber
+		service.UpdateSmartStorageProduct(&ssp)
 
 	}
 }
