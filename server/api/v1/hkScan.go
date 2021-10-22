@@ -31,10 +31,7 @@ func CreateHkScan(c *gin.Context) {
 	if hkScan.ScanStatus == "MINOR_FACE_VERIFY_PASS" {
 
 		//长时间无反馈
-		if int(time.Now().Sub(ssss.UpdatedAt).Seconds()) > 7200 {
-			comlogic.OutDoorReboot()
-
-		} else if int(time.Now().Sub(ssss.UpdatedAt).Seconds()) > 3 {
+		if int(time.Now().Sub(ssss.UpdatedAt).Seconds()) > 3 {
 			// if ssss.SystemStatus != 101 || ssss.SystemStatus/200 != 2 {
 			comlogic.EnterScanFaceID(hkScan.ScanId)
 			// }

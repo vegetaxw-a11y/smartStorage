@@ -4,6 +4,8 @@ import (
 	"gin-vue-admin/global"
 	"gin-vue-admin/model"
 	"gin-vue-admin/model/request"
+	"strconv"
+	"strings"
 )
 
 // @title    CreateSmartStorageCabinet
@@ -73,6 +75,18 @@ func GetSmartStorageCabinetByCabinetID(cabinetID int) (err error, smartStorageCa
 func GetSmartStorageAllCabinetName() (err error, smartStorageCabinets []model.SmartStorageCabinet) {
 	err = global.GVA_DB.Find(&smartStorageCabinets).Error
 	return
+}
+
+func GetMaxShelfNumber() int {
+
+	var cabiname struct {
+		CabinetName string
+	}
+
+	global.GVA_DB.Raw("SELECT cabinet_name FROM smart_storage_cabinet ORDER BY cabinet_name desc LIMIT 1").Scan(&cabiname)
+	s := strings.Split(cabiname.CabinetName, "-")
+	maxnum, _ := strconv.Atoi(s[1])
+	return maxnum
 }
 
 // @title    GetSmartStorageCabinetInfoList

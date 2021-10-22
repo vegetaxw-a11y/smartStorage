@@ -226,6 +226,11 @@ func FindSmartStorageCurrentOrder(c *gin.Context) {
 		response.OkWithMessage("重置", c)
 		return
 	}
+	if smartStorageCurrentOrder.OrderId == "forceCheck" {
+		comlogic.CheckAllCabinet()
+		response.OkWithMessage("货物检测", c)
+		return
+	}
 	if smartStorageCurrentOrder.OrderId == "forceCloseDoor" {
 		comlogic.CloseDoor(0)
 		response.OkWithMessage("强制关门", c)

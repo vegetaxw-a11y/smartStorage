@@ -53,6 +53,19 @@
                    size="mini"
                    type="danger">重置状态</el-button>
       </el-popover>
+      <!-- <el-popover placement="top"
+                  width="160">
+        <p>确定货物检测吗？</p>
+        <div style="text-align: right; margin: 0">
+
+          <el-button size="mini"
+                     @click="forceCheck()"
+                     type="primary">确定</el-button>
+        </div>
+        <el-button slot="reference"
+                   size="mini"
+                   type="danger">货物检测</el-button>
+      </el-popover> -->
 
     </el-row>
     <el-table :data="tableData"
@@ -153,6 +166,10 @@ export default {
     forceReset() {
       Message({ showClose: true, message: '重置系统状态', type: 'info' })
       findSmartStorageCurrentOrder({ orderId: 'forceReset' })
+    },
+    forceCheck() {
+      Message({ showClose: true, message: '货物检测', type: 'info' })
+      findSmartStorageCurrentOrder({ orderId: 'forceCheck' })
     },
     DDDD() {
       setInterval(

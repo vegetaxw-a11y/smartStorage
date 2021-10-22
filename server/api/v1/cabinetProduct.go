@@ -37,6 +37,7 @@ func UpdateShelf(c *gin.Context) {
 	var she model.Shelf
 	_ = c.ShouldBindJSON(&she)
 	if service.GetSystemStatus() != 204 {
+		response.FailWithMessage("步骤错误", c)
 		return
 	}
 	if she.ShelfID != "0" {
@@ -53,7 +54,9 @@ func UpdateShelf(c *gin.Context) {
 func PrepareShelf(c *gin.Context) {
 	var she model.Shelf
 	_ = c.ShouldBindJSON(&she)
+
 	if service.GetSystemStatus() != 201 {
+		response.FailWithMessage("请设置管理状态", c)
 		return
 	}
 	if she.ShelfID != "0" {
@@ -121,9 +124,12 @@ func UpdateCabinetProduct(c *gin.Context) {
 		return
 	} else {
 		systemStatus := service.GetSystemStatus()
+		if systemStatus != 201 {
+			response.FailWithMessage("请设置管理状态", c)
+			return
+		}
 		//清零
 		if sscp.ProductNumber == 1001 {
-
 			if systemStatus == 201 {
 				service.SetSystemStatus(202)
 				comlogic.SetZero(ssc.CabinetName)

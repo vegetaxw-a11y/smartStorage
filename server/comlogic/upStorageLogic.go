@@ -3,6 +3,7 @@ package comlogic
 import (
 	"gin-vue-admin/model"
 	"gin-vue-admin/service"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -139,16 +140,75 @@ func upUpdateCabinetProduct(com string, command []string) {
 		ssp.ProductNumber += diffNum
 		service.UpdateSmartStorageProduct(&ssp)
 
-		// _, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
-		// sscp.Weight = ssp.ProductWeight * sscp.ProductNumber
 		service.UpdateCabinetProduct(&sscp)
 		SetLight(ssc.CabinetName, "30")
 		time.Sleep(time.Millisecond * 50)
 
-		//ssp.ProductNumber = sscp.ProductNumber
-		//service.UpdateSmartStorageProduct(&ssp)
 	}
 	service.SetSystemStatus(201)
+
+}
+
+//接收预备检查指令05
+func upPrepareCheckCabinetPruduct(com string, command []string) {
+	status := getCmdStatus(command)
+	if status != "5a" && status != "31" {
+		return
+	}
+	shelf, _ := getCabinetAttr(command)
+	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
+	for _, ssc := range ssclist {
+		SetLight(ssc.CabinetName, "31")
+		time.Sleep(time.Millisecond * 50)
+	}
+
+}
+
+//检查整个柜子库存容量
+//检查货物库存 保留位06
+func upCheckCabinetProduct(com string, command []string) {
+	status := getCmdStatus(command)
+	if status != "5a" {
+		return
+	}
+	shelf, _ := getCabinetAttr(command)
+	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
+	for _, ssc := range ssclist {
+		_, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
+		boxNumStr := strings.Split(ssc.CabinetName, "-")[2]
+		newNum := getBoxNumFromCommand(boxNumStr, command)
+		diffNum := newNum - sscp.ProductNumber
+		if diffNum == 0 {
+			SetLight(ssc.CabinetName, "30")
+			time.Sleep(time.Millisecond * 50)
+		} else {
+			service.SetSystemStatus(102)
+			miaoshu := ""
+			if diffNum > 0 {
+				miaoshu = "多"
+			} else {
+				miaoshu = "少"
+			}
+			service.SetSystemComments(service.GetSystemComments() + "  " + strings.ReplaceAll(ssc.CabinetName, "COM1-", "") + miaoshu + strconv.Itoa(int(math.Abs(float64(diffNum)))) + "  ")
+
+			sscp.ProductNumber = newNum
+			var sspl model.SSMountProductLog
+			sspl.CabinetId = ssc.CabinetId
+			sspl.ProductId = sscp.ProductId
+			_, ssp := service.GetSmartStorageProductByProductId(sscp.ProductId)
+
+			sspl.ProductName = ssp.ProductName
+			sspl.ProductNumber = diffNum
+			sspl.PreNumber = sscp.ProductNumber
+			service.CreateSSMountProductLog(sspl)
+			//check it tmr
+			ssp.ProductNumber += diffNum
+			service.UpdateSmartStorageProduct(&ssp)
+
+			service.UpdateCabinetProduct(&sscp)
+		}
+
+	}
 
 }
 
@@ -192,6 +252,7 @@ func setCurrentOrderLight(lightCode string) {
 
 	}
 }
+
 func getBoxNumFromCommand(boxNumStr string, command []string) (proNum int) {
 	boxNum, _ := strconv.Atoi(boxNumStr)
 	proNumHex := command[boxNum*2+5] + command[boxNum*2+4]
@@ -267,18 +328,23 @@ func checkPassWeight(com string, command []string) {
 		service.SetSystemComments(Comments)
 
 		if canPass {
-			service.SetSystemComments("货物取完，请通过自动门")
+			service.SetSystemStatus(311)
+			service.SetSystemComments("")
+			setCurrentOrderLight("30")
+			CheckAllCabinet()
 			OpenDoor(0)
 			time.Sleep(time.Second * 3)
 			CloseDoor(0)
+
 			updateStorageByPassWeight(sspws)
 			updateOrderStatusByOrderId(sspws[0].OrderId)
-			setCurrentOrderLight("30")
+
 			service.TruncateSmartStorageCurrentOrder()
 			service.TruncateSmartStoragePassWeight()
 			service.SetSystemStatus(101)
 			service.SetSystemComments("")
-			CheckAllCabinet()
+			time.Sleep(time.Second * 5)
+			CheckAllCabinetTwo()
 
 		} else {
 

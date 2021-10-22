@@ -106,7 +106,7 @@ func InitCabinetProcessOne() {
 
 //OutDoorReboot 门外超时重启
 func OutDoorReboot() {
-	setCurrentOrderLight("30")
+	setAllLight("30")
 	service.TruncateSmartStorageCurrentOrder()
 	service.TruncateSmartStoragePassWeight()
 	service.SetSystemStatus(101)
@@ -135,9 +135,8 @@ func UpExitDoor() {
 	if status == 304 {
 		service.SetSystemStatus(307)
 		allShelfSendInit()
-	}
-	if status == 201 || status == 101 { //防贼把101去掉
-		OutDoorReboot()
+	} else if status == 201 || status == 101 { //防贼把101去掉
+
 		OpenDoor(0)
 		time.Sleep(time.Second * 3)
 		CloseDoor(0)

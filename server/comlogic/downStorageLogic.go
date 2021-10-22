@@ -211,26 +211,24 @@ func InitProduct(cabinetName string, productNum int) {
 	sendCommand(com, retCommand)
 	SetLight(cabinetName, "31")
 }
+
+//预备检测 05
 func CheckAllCabinet() {
-	_, cabinets := service.GetSmartStorageAllCabinetName()
-	for _, cabinet := range cabinets {
-		CheckWeight(cabinet.CabinetName)
-		time.Sleep(time.Second * 2)
+	max := service.GetMaxShelfNumber()
+	for i := 1; i <= max; i++ {
+		UpdateAllProd("05", i)
+		time.Sleep(time.Millisecond * 100)
 	}
+
 }
 
-//检查货物重量是否匹配
-func CheckWeight(cabinetName string) {
-	com, shelf, box := splitCabinetName(cabinetName)
-
-	retCommand := "32 "
-	retCommand += shelf + " "
-	retCommand += box + " "
-	retCommand += "31 02"
-	retCommand += " 00 00 00 00"
-	retCommand = buildWholeCmd(retCommand)
-
-	sendCommand(com, retCommand)
+//检测步骤二 06
+func CheckAllCabinetTwo() {
+	max := service.GetMaxShelfNumber()
+	for i := 1; i <= max; i++ {
+		UpdateAllProd("06", i)
+		time.Sleep(time.Second * 3)
+	}
 
 }
 
@@ -256,12 +254,26 @@ func downSetProductInfo(cabinetName string, singleWeight int) {
 
 }
 
+//设置所有灯
+func setAllLight(lightCode string) {
+	max := service.GetMaxShelfNumber()
+	for i := 1; i <= max; i++ {
+		_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(comdict["cabinet"], strconv.Itoa(i))
+		for _, ssc := range ssclist {
+			SetLight(ssc.CabinetName, lightCode)
+			time.Sleep(time.Millisecond * 50)
+		}
+	}
+}
+
 //UpdateAllProd 获取所有货物数量
 //预备更新 保留位00
 //更新货物库存 保留位01
 //进门前发送指令1 保留位02
 //出门前盘货 保留位03
 //04 领错物料重新init
+//05 监测货物是否正确预备
+//06 检测货物是否正确步骤2
 func UpdateAllProd(reserv string, shelfID int) {
 	precedure := "30"
 	isret := "30"
@@ -298,6 +310,20 @@ func UpdateAllProd(reserv string, shelfID int) {
 		retCommand = buildWholeCmd(retCommand)
 		sendCommand(COMret, retCommand)
 	} else if reserv == "03" {
+		precedure = "31"
+		isret = "31"
+
+		retCommand := "37 " + shelfRet + " " + precedure + " " + isret + " " + reserv + " 00 00 00 00"
+		retCommand = buildWholeCmd(retCommand)
+		sendCommand(COMret, retCommand)
+	} else if reserv == "05" {
+		precedure = "30"
+		isret = "31"
+
+		retCommand := "37 " + shelfRet + " " + precedure + " " + isret + " " + reserv + " 00 00 00 00"
+		retCommand = buildWholeCmd(retCommand)
+		sendCommand(COMret, retCommand)
+	} else if reserv == "06" {
 		precedure = "31"
 		isret = "31"
 

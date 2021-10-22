@@ -13,6 +13,7 @@ import (
 // @return    err             error
 
 func CreateHkScan(hkScan model.HkScan) (err error) {
+	hkScan.ScanPic = global.GVA_CONFIG.System.RooturlPrefix + "fileDir/haikangPicture/" + hkScan.ScanPic
 	err = global.GVA_DB.Create(&hkScan).Error
 	return err
 }
@@ -35,7 +36,7 @@ func DeleteHkScan(hkScan model.HkScan) (err error) {
 // @return                    error
 
 func DeleteHkScanByIds(ids request.IdsReq) (err error) {
-	err = global.GVA_DB.Delete(&[]model.HkScan{},"id in (?)",ids.Ids).Error
+	err = global.GVA_DB.Delete(&[]model.HkScan{}, "id in (?)", ids.Ids).Error
 	return err
 }
 
@@ -71,10 +72,10 @@ func GetHkScan(id uint) (err error, hkScan model.HkScan) {
 func GetHkScanInfoList(info request.HkScanSearch) (err error, list interface{}, total int) {
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
-    // 创建db
+	// 创建db
 	db := global.GVA_DB.Model(&model.HkScan{})
-    var hkScans []model.HkScan
-    // 如果有条件搜索 下方会自动创建搜索语句
+	var hkScans []model.HkScan
+	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error
 	err = db.Limit(limit).Offset(offset).Find(&hkScans).Error
 	return err, hkScans, total

@@ -37,7 +37,7 @@
       <el-table-column label="提示">
         <template slot-scope="scope"
                   class="eqw">
-          <span class="redfont">{{scope.row.comments}}</span>
+          <span class="redfont">{{getProcessComment(scope.row.comments)}}</span>
         </template>
       </el-table-column>
     </el-table>
@@ -109,6 +109,9 @@ export default {
         case 304:
           message = allow
           break
+        case 311:
+          message = allow
+          break
         default:
           message = forbidden
           break
@@ -117,7 +120,7 @@ export default {
     },
     getProgressText(code) {
       let message = '系统运行中，请勿操作'
-      var warnaudio = document.getElementById('warnmu')
+      var succaudio = document.getElementById('succmu')
       if (code == 101) {
         return '正常'
       } else if (code == 304) {
@@ -125,14 +128,23 @@ export default {
       } else if (Math.floor(code / 100) == 2) {
         return '管理员理货'
       } else if (code == 306) {
-        warnaudio.play()
         return '数量错误'
       } else if (code == 102) {
-        warnaudio.play()
         return '上一用户取货后数量异常，请联系管理员'
+      } else if (code == 311) {
+        succaudio.play()
+        return '货物取完，请快速通过自动门'
       }
 
       return message
+    },
+    getProcessComment(comment) {
+      var warnaudio = document.getElementById('warnmu')
+      if (comment != '') {
+        warnaudio.play()
+      } else {
+      }
+      return comment
     },
     DDDD() {
       setInterval(

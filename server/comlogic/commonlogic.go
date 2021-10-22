@@ -81,6 +81,8 @@ func CmdRoute(com string, upcmd string) {
 			//进门前发送指令1 保留位02
 			//出门前盘货 保留位03
 			//04 领错物料重新init
+			//05 监测货物是否正确预备
+			//06 检测货物是否正确步骤2
 			if command[len(command)-9] == "00" {
 				upPrepareCabinetPruduct(com, command)
 			}
@@ -96,6 +98,12 @@ func CmdRoute(com string, upcmd string) {
 			}
 			if command[len(command)-9] == "04" {
 				checkPassWeight(com, command)
+			}
+			if command[len(command)-9] == "05" {
+				upPrepareCheckCabinetPruduct(com, command)
+			}
+			if command[len(command)-9] == "06" {
+				upCheckCabinetProduct(com, command)
 			}
 		}
 		break
