@@ -1,0 +1,2 @@
+ordered_product
+select `smart_storage_order`.`product_id` AS `product_id`,sum(`smart_storage_order`.`order_number`) AS `ordered_number` from `smart_storage_order` where `smart_storage_order`.`order_status` <> 10 group by `smart_storage_order`.`product_id`

@@ -188,20 +188,10 @@ export default {
         case 0:
           retstatus = '审核完成'
           break
-        case 1:
-          retstatus = '进入仓库'
-          break
-        case 2:
-          retstatus = '出仓盘货'
-          break
+
         case 10:
           retstatus = '订单完成'
           break
-        case 401:
-          retstatus = '盘货出错'
-          break
-        default:
-          retstatus = '未完成'
       }
       return retstatus
     },

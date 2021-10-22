@@ -4,6 +4,7 @@ import (
 	"gin-vue-admin/global"
 	"gin-vue-admin/model"
 	"gin-vue-admin/model/request"
+	"gin-vue-admin/model/response"
 )
 
 // @title    CreateSmartStorageProduct
@@ -98,14 +99,15 @@ func GetSmartStorageProductInfoValidList(info request.SmartStorageProductSearch)
 	productName := info.ProductName
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
-	var smartStorageProducts []model.SmartStorageProduct
+	var SmartStorageProductResponse []response.SmartStorageProductResponse
+	var Totalnum1 response.Totalnum
 	whereStr := ""
 	if productName != "" {
 		whereStr = "WHERE p.product_name='" + productName + "'"
 	}
 	// 创建db
-	err = global.GVA_DB.Raw("SELECT DIStinct p.* FROM `smart_storage_product` p RIGHT JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" LIMIT ?,?", offset, limit).Count(&total).Error
-	err = global.GVA_DB.Raw("SELECT DIStinct p.* FROM `smart_storage_product` p RIGHT  JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" LIMIT ?,?", offset, limit).Scan(&smartStorageProducts).Error
+	err = global.GVA_DB.Raw("SELECT count(p.product_id) as total FROM `smart_storage_product` p RIGHT JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id  "+whereStr+" GROUP BY p.product_id LIMIT ?,?", offset, limit).Scan(&Totalnum1).Error
+	err = global.GVA_DB.Raw("SELECT DIStinct p.*,op.ordered_number FROM `smart_storage_product` p RIGHT JOIN smart_storage_cabinet_product cp on p.product_id=cp.product_id left join ordered_product op on op.product_id=p.product_id "+whereStr+" LIMIT ?,?", offset, limit).Scan(&SmartStorageProductResponse).Error
 
-	return err, smartStorageProducts, total
+	return err, SmartStorageProductResponse, Totalnum1.Total
 }

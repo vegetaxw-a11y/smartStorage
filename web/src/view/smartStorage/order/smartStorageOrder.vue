@@ -51,7 +51,10 @@
                        sortable
                        prop="productNumber"
                        width="120"></el-table-column>
-
+      <el-table-column label="已被预定"
+                       sortable
+                       prop="orderedNumber"
+                       width="120"></el-table-column>
       <el-table-column label="预定数量">
 
         <template slot-scope="scope">
@@ -213,14 +216,12 @@ export default {
         case -1:
           retstatus = '提交待审核'
           break
-        case 1:
+        case 0:
           retstatus = '已审核'
           break
         case 10:
           retstatus = '已完成'
           break
-        default:
-          retstatus = '未完成'
       }
       return retstatus
     },
