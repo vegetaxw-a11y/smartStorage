@@ -173,11 +173,13 @@ func upCheckCabinetProduct(com string, command []string) {
 	}
 	shelf, _ := getCabinetAttr(command)
 	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
+
 	for _, ssc := range ssclist {
 		_, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
 		boxNumStr := strings.Split(ssc.CabinetName, "-")[2]
 		newNum := getBoxNumFromCommand(boxNumStr, command)
 		diffNum := newNum - sscp.ProductNumber
+
 		if diffNum == 0 {
 			SetLight(ssc.CabinetName, "30")
 			time.Sleep(time.Millisecond * 50)
@@ -208,6 +210,10 @@ func upCheckCabinetProduct(com string, command []string) {
 			service.UpdateCabinetProduct(&sscp)
 		}
 
+	}
+	if service.GetSystemStatus() == 312 {
+		service.SetSystemStatus(101)
+		service.SetSystemComments("")
 	}
 
 }
@@ -341,8 +347,8 @@ func checkPassWeight(com string, command []string) {
 
 			service.TruncateSmartStorageCurrentOrder()
 			service.TruncateSmartStoragePassWeight()
-			service.SetSystemStatus(101)
-			service.SetSystemComments("")
+			service.SetSystemStatus(312)
+
 			time.Sleep(time.Second * 5)
 			CheckAllCabinetTwo()
 
