@@ -7,6 +7,8 @@ import (
 	"gin-vue-admin/model/request"
 	"strconv"
 	"time"
+
+	"github.com/jinzhu/gorm"
 )
 
 // @title    CreateSmartStorageOrder
@@ -64,7 +66,11 @@ func CreateSmartStorageOrder(smartStorageOrderListReq request.SmartStorageOrderL
 // @return                    error
 
 func DeleteSmartStorageOrder(smartStorageOrder model.SmartStorageOrder) (err error) {
-	err = global.GVA_DB.Unscoped().Delete(smartStorageOrder).Error
+	if smartStorageOrder.OrderStatus == 888 {
+		err = global.GVA_DB.Unscoped().Delete(&[]model.SmartStorageOrder{}, "order_id = ?", smartStorageOrder.OrderId).Error
+	} else {
+		err = global.GVA_DB.Unscoped().Delete(smartStorageOrder).Error
+	}
 	return err
 }
 
@@ -89,7 +95,28 @@ func UpdateSmartStorageOrder(smartStorageOrder *model.SmartStorageOrder) (err er
 	err = global.GVA_DB.Save(smartStorageOrder).Error
 	return err
 }
-func UpdateSmartStorageOrderStatus(smartStorageOrder *model.SmartStorageOrder) (err error) {
+func UpdateSmartStorageOrderStatus(smartStorageOrder *model.SmartStorageOrder, userId int) (err error) {
+	var parent_id string
+	var authority_id string
+	var order_status int
+	global.GVA_DB.Raw("SELECT authority_id FROM sys_users WHERE id=?", userId).Row().Scan(&authority_id)
+	global.GVA_DB.Raw("SELECT parent_id FROM sys_authorities WHERE authority_id=?", authority_id).Row().Scan(&parent_id)
+	global.GVA_DB.Raw("SELECT order_status FROM smart_storage_order WHERE id=?", smartStorageOrder.ID).Row().Scan(&order_status)
+
+	if parent_id != "0" {
+		smartStorageOrder.OrderStatus = 1
+		global.GVA_DB.Raw("SELECT order_status FROM smart_storage_order WHERE id=?", smartStorageOrder.ID).Row().Scan(&order_status)
+		if order_status == 1 {
+			err = errors.New("不是您的审批步骤")
+			return err
+		}
+	} else {
+		global.GVA_DB.Raw("SELECT order_status FROM smart_storage_order WHERE id=?", smartStorageOrder.ID).Row().Scan(&order_status)
+		if order_status == -1 {
+			err = errors.New("不是您的审批步骤")
+			return err
+		}
+	}
 	err = global.GVA_DB.Model(smartStorageOrder).Exec("UPDATE `smart_storage_order` SET `order_status` = ?, `updated_at` = ? WHERE `smart_storage_order`.`deleted_at` IS NULL AND `smart_storage_order`.`id` = ?", smartStorageOrder.OrderStatus, time.Now(), smartStorageOrder.ID).Error
 	return err
 }
@@ -156,11 +183,34 @@ func GetSmartStorageOrderInfoById(info request.SmartStorageOrderSearch, userid i
 	}
 	return err, smartStorageOrders, total
 }
-func GetAllOrderList(info request.SmartStorageOrderSearch) (err error, list interface{}, total int) {
+func GetAllOrderList(info request.SmartStorageOrderSearch, userId int) (err error, list interface{}, total int) {
+	var authority_id string
+	var parent_id string
+	type User_list struct {
+		ID int
+	}
+	var user_list []User_list
+
+	global.GVA_DB.Raw("SELECT authority_id FROM sys_users WHERE id=?", userId).Row().Scan(&authority_id)
+	global.GVA_DB.Raw("SELECT parent_id FROM sys_authorities WHERE authority_id=?", authority_id).Row().Scan(&parent_id)
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
 	var smartStorageOrders []model.SmartStorageOrder
-	db := global.GVA_DB.Order(" order_status,created_at desc").Model(&model.SmartStorageOrder{})
+	var db *gorm.DB
+	if parent_id != "0" {
+		global.GVA_DB.Raw("SELECT id FROM sys_users WHERE authority_id=?", parent_id).Scan(&user_list)
+		var u_list []int
+		for _, v := range user_list {
+			u_list = append(u_list, v.ID)
+		}
+		db = global.GVA_DB.Where("user_id in (?) ", u_list).Order(" order_status,order_id desc").Model(&model.SmartStorageOrder{})
+	} else if userId != 1 {
+
+		db = global.GVA_DB.Order(" locate(order_status,'1,-1,0,10'),created_at desc").Model(&model.SmartStorageOrder{})
+	} else {
+
+		db = global.GVA_DB.Order(" order_status,created_at desc").Model(&model.SmartStorageOrder{})
+	}
 	// 创建db
 	// db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
 

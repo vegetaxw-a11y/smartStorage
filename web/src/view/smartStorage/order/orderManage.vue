@@ -20,7 +20,7 @@
               style="width: 100%"
               tooltip-effect="dark">
       <el-table-column label="订货时间"
-                       width="200">
+                       width="100">
         <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
       </el-table-column>
       <el-table-column label="订单编号"
@@ -49,34 +49,48 @@
                        sortable
                        :formatter="formatStatus"
                        prop="orderStatus"
-                       width="200"></el-table-column>
+                       width="100"></el-table-column>
       <el-table-column label="操作"
-                       width="320">
+                       width="200">
         <template slot-scope="scope">
           <el-button @click="passOrder(scope.row)"
                      size="mini"
-                     :disabled="scope.row.orderStatus!='-1'"
+                     :disabled="scope.row.orderStatus!='-1' && scope.row.orderStatus!='1'"
                      type="primary">审核通过</el-button>
           <el-button @click="passAllOrder(scope.row)"
                      size="mini"
-                     :disabled="scope.row.orderStatus!='-1'"
+                     :disabled="scope.row.orderStatus!='-1' && scope.row.orderStatus!='1'"
                      type="primary">全部审核通过</el-button>
           <el-popover placement="top"
                       v-model="orderCancelVisible[scope.$index]"
                       width="160">
-            <p>确定取消吗？</p>
+            <p>确定取消该货品申请吗？</p>
             <div style="text-align: right; margin: 0">
 
-              <el-button @click="deleteOrder(scope.row)"
+              <el-button @click="deleteOrder(scope.row);orderCancelVisible[scope.$index]=false"
                          size="mini"
                          type="primary">确定</el-button>
             </div>
             <el-button slot="reference"
                        size="mini"
                        :disabled="scope.row.orderStatus=='10'"
-                       type="danger">取消订单</el-button>
+                       type="danger">取消货品</el-button>
           </el-popover>
+          <el-popover placement="top"
+                      v-model="orderCancelAll[scope.$index]"
+                      width="160">
+            <p>确定取消该订单申请吗？</p>
+            <div style="text-align: right; margin: 0">
 
+              <el-button @click="deleteAllOrder(scope.row);orderCancelAll[scope.$index]=false"
+                         size="mini"
+                         type="primary">确定</el-button>
+            </div>
+            <el-button slot="reference"
+                       size="mini"
+                       :disabled="scope.row.orderStatus=='10'"
+                       type="danger">取消全部订单</el-button>
+          </el-popover>
         </template>
       </el-table-column>
     </el-table>
@@ -115,6 +129,7 @@ export default {
     return {
       listApi: getAllOrderList,
       orderCancelVisible: [],
+      orderCancelAll: [],
       searchInfo: '',
     }
   },
@@ -142,6 +157,18 @@ export default {
         this.getTableData()
       }
     },
+    async deleteAllOrder(val) {
+      let res
+      val.orderStatus = 888
+      res = await deleteSmartStorageOrder(val)
+      if (res.code == 0) {
+        this.$message({
+          type: 'success',
+          message: '取消成功',
+        })
+        this.getTableData()
+      }
+    },
     async passOrder(val) {
       let res
       val.orderStatus = 0
@@ -149,7 +176,7 @@ export default {
       if (res.code == 0) {
         this.$message({
           type: 'success',
-          message: '更改成功',
+          message: res.msg,
         })
         this.getTableData()
       }
@@ -161,7 +188,7 @@ export default {
       if (res.code == 0) {
         this.$message({
           type: 'success',
-          message: '更改成功',
+          message: res.msg,
         })
         this.getTableData()
       }
@@ -174,8 +201,9 @@ export default {
       if (res.code == 0) {
         this.$message({
           type: 'success',
-          message: '更改成功',
+          message: res.msg,
         })
+
         this.getTableData()
       }
     },
@@ -183,10 +211,13 @@ export default {
       let retstatus = ''
       switch (row.orderStatus) {
         case -1:
-          retstatus = '待审核'
+          retstatus = '等待一审'
           break
         case 0:
           retstatus = '审核完成'
+          break
+        case 1:
+          retstatus = '等待二审'
           break
 
         case 10:

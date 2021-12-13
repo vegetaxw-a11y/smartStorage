@@ -51,7 +51,9 @@ func DeleteSmartStorageOrder(c *gin.Context) {
 		response.FailWithMessage("删除失败，系统状态不正确", c)
 		return
 	}
+
 	err := service.DeleteSmartStorageOrder(smartStorageOrder)
+
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("删除失败，%v", err), c)
 	} else {
@@ -101,12 +103,16 @@ func UpdateSmartStorageOrder(c *gin.Context) {
 func UpdateSmartStorageOrderStatus(c *gin.Context) {
 	var smartStorageOrder model.SmartStorageOrder
 	_ = c.ShouldBindJSON(&smartStorageOrder)
-
+	userId, _ := strconv.Atoi(c.Request.Header.Get("x-user-id"))
 	if smartStorageOrder.OrderStatus == 999 {
 		_, ssos := service.GetSmartStoragesOrderByOrderID(smartStorageOrder.OrderId)
 		for _, sso := range ssos {
 			sso.OrderStatus = 0
-			service.UpdateSmartStorageOrderStatus(&sso)
+			err := service.UpdateSmartStorageOrderStatus(&sso, userId)
+			if err != nil {
+				response.OkWithMessage("不是您的审批步骤", c)
+				return
+			}
 		}
 		response.OkWithMessage("更新成功", c)
 		return
@@ -120,9 +126,9 @@ func UpdateSmartStorageOrderStatus(c *gin.Context) {
 		response.OkWithMessage("更新成功", c)
 		return
 	}
-	err := service.UpdateSmartStorageOrderStatus(&smartStorageOrder)
+	err := service.UpdateSmartStorageOrderStatus(&smartStorageOrder, userId)
 	if err != nil {
-		response.FailWithMessage(fmt.Sprintf("更新失败，%v", err), c)
+		response.OkWithMessage(fmt.Sprintf("更新失败，%v", err), c)
 	} else {
 		response.OkWithMessage("更新成功", c)
 	}
@@ -175,7 +181,8 @@ func GetSmartStorageOrderInfoById(c *gin.Context) {
 func GetAllOrderList(c *gin.Context) {
 	var pageInfo request.SmartStorageOrderSearch
 	_ = c.ShouldBindQuery(&pageInfo)
-	err, list, total := service.GetAllOrderList(pageInfo)
+	userId, _ := strconv.Atoi(c.Request.Header.Get("x-user-id"))
+	err, list, total := service.GetAllOrderList(pageInfo, userId)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("获取数据失败，%v", err), c)
 	} else {
