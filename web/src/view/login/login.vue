@@ -76,14 +76,16 @@ export default {
   data() {
     const checkUsername = (rule, value, callback) => {
       if (value.length < 5 || value.length > 12) {
-        return callback(new Error('请输入正确的用户名'))
+        // return callback(new Error('请输入正确的用户名'))
+        callback()
       } else {
         callback()
       }
     }
     const checkPassword = (rule, value, callback) => {
       if (value.length < 6 || value.length > 12) {
-        return callback(new Error('请输入正确的密码'))
+        // return callback(new Error('请输入正确的密码'))
+        callback()
       } else {
         callback()
       }
@@ -92,8 +94,8 @@ export default {
       curYear: 0,
       lock: 'lock',
       loginForm: {
-        username: 'admin',
-        password: '123456',
+        username: '',
+        password: '',
         captcha: '',
         captchaId: '',
       },

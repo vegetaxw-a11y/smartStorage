@@ -13,7 +13,7 @@ import (
 // @return    err             error
 
 func CreateHkScan(hkScan model.HkScan) (err error) {
-	hkScan.ScanPic = global.GVA_CONFIG.System.RooturlPrefix + "fileDir/haikangPicture/" + hkScan.ScanPic
+	hkScan.ScanPic = global.GVA_CONFIG.System.RooturlPrefix + "filedir/haikangPicture/" + hkScan.ScanPic
 	err = global.GVA_DB.Create(&hkScan).Error
 	return err
 }

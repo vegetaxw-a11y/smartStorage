@@ -36,9 +36,9 @@ func UploadLocal(file *multipart.FileHeader, c *gin.Context, filePath string) (e
 
 	err = c.SaveUploadedFile(file, filePath+filekey)
 	if filePath == "" {
-		filePath = global.GVA_CONFIG.System.RooturlPrefix + "fileDir/" + filekey
+		filePath = "filedir/" + filekey
 	} else {
-		filePath = global.GVA_CONFIG.System.RooturlPrefix + filePath + filekey
+		filePath = filePath + filekey
 	}
 	return err, filePath, filekey
 

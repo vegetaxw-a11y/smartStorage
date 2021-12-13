@@ -12,7 +12,7 @@ import (
 // 前端告知是否为最后一片且是否完成
 
 const breakpointDir = "./breakpointDir/"
-const finishDir = "./fileDir/"
+const finishDir = "./filedir/"
 
 func BreakPointContinue(content []byte, fileName string, contentNumber int, contentTotal int, fileMd5 string) (error, string) {
 	path := breakpointDir + fileMd5 + "/"
