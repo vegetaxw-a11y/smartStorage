@@ -216,6 +216,9 @@ export default {
         case -1:
           retstatus = '提交待审核'
           break
+        case 1:
+          retstatus = '等待二级审核'
+          break
         case 0:
           retstatus = '已审核'
           break
