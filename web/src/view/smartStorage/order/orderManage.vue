@@ -34,7 +34,7 @@
                        prop="SmartStorageProduct.productName"
                        width="120"></el-table-column>
       <el-table-column label="数量"
-                       width="280">
+                       width="210">
         <template slot-scope="scope">
           <el-input-number v-model="scope.row.orderNumber"
                            id="ordernum"></el-input-number>
@@ -51,7 +51,7 @@
                        prop="orderStatus"
                        width="100"></el-table-column>
       <el-table-column label="操作"
-                       width="200">
+                       width="400">
         <template slot-scope="scope">
           <el-button @click="passOrder(scope.row)"
                      size="mini"
