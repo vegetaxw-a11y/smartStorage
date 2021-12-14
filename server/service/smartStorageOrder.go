@@ -136,6 +136,12 @@ func GetSmartStorageOrder(id uint) (err error, smartStorageOrder model.SmartStor
 	err = global.GVA_DB.Where("id = ?", id).First(&smartStorageOrder).Error
 	return
 }
+func GetGroupUsers(userId int) (err error, userList []model.SysUser) {
+	var authority_id string
+	global.GVA_DB.Raw("SELECT authority_id FROM sys_users WHERE id=?", userId).Row().Scan(&authority_id)
+	err = global.GVA_DB.Where("authority_id = ?", authority_id).Find(&userList).Error
+	return
+}
 func GetPermitSmartStorageOrderByUserId(userId uint) (err error, smartStorageOrder model.SmartStorageOrder) {
 	err = global.GVA_DB.Where("user_id = ? AND order_status = 0", userId).First(&smartStorageOrder).Error
 	return
@@ -168,10 +174,22 @@ func GetBookedSmartStorageOrderByProductId(productID string) (err error, smartSt
 // @return                    error
 
 func GetSmartStorageOrderInfoById(info request.SmartStorageOrderSearch, userid int) (err error, list interface{}, total int) {
+	var authority_id string
+
+	type User_list struct {
+		ID int
+	}
+	var user_list []User_list
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
 	var smartStorageOrders []model.SmartStorageOrder
-	db := global.GVA_DB.Where("user_id = ? AND order_status != ?", userid, "10").Order("updated_at desc, order_status").Model(&model.SmartStorageOrder{})
+	global.GVA_DB.Raw("SELECT authority_id FROM sys_users WHERE id=?", userid).Row().Scan(&authority_id)
+	global.GVA_DB.Raw("SELECT id FROM sys_users WHERE authority_id=?", authority_id).Scan(&user_list)
+	var u_list []int
+	for _, v := range user_list {
+		u_list = append(u_list, v.ID)
+	}
+	db := global.GVA_DB.Where("user_id IN (?) AND order_status != ?", u_list, "10").Order("updated_at desc, order_status").Model(&model.SmartStorageOrder{})
 	// 创建db
 	//db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
 
@@ -180,6 +198,7 @@ func GetSmartStorageOrderInfoById(info request.SmartStorageOrderSearch, userid i
 	err = db.Limit(limit).Offset(offset).Find(&smartStorageOrders).Error
 	for index, _ := range smartStorageOrders {
 		global.GVA_DB.Model(&smartStorageOrders[index]).Related(&smartStorageOrders[index].SmartStorageProduct, "SmartStorageProduct")
+		global.GVA_DB.Model(&smartStorageOrders[index]).Select("nick_name").Related(&smartStorageOrders[index].SysUser, "SysUser")
 	}
 	return err, smartStorageOrders, total
 }

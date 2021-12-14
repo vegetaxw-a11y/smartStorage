@@ -23,8 +23,10 @@ import (
 func CreateSmartStorageOrder(c *gin.Context) {
 	var SSOLRQ request.SmartStorageOrderListReq
 	_ = c.ShouldBindJSON(&SSOLRQ)
-
 	userId, err1 := strconv.Atoi(c.Request.Header.Get("x-user-id"))
+	if SSOLRQ.UserId != 0 {
+		userId = SSOLRQ.UserId
+	}
 	if err1 != nil {
 		userId = 0
 	}
@@ -145,6 +147,12 @@ func UpdateSmartStorageOrderStatus(c *gin.Context) {
 func FindSmartStorageOrder(c *gin.Context) {
 	var smartStorageOrder model.SmartStorageOrder
 	_ = c.ShouldBindQuery(&smartStorageOrder)
+	userId, _ := strconv.Atoi(c.Request.Header.Get("x-user-id"))
+	if smartStorageOrder.UserId == 99999 {
+		_, resGroupUser := service.GetGroupUsers(userId)
+		response.OkWithData(gin.H{"groupUser": resGroupUser}, c)
+		return
+	}
 	err, resmartStorageOrder := service.GetSmartStorageOrder(smartStorageOrder.ID)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("查询失败，%v", err), c)

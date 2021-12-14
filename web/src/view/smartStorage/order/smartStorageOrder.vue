@@ -86,11 +86,10 @@
                 stripe
                 style="width: 100%"
                 tooltip-effect="dark">
-        <el-table-column label="图片"
+        <el-table-column label="领料人"
+                         prop="SysUser.nickName"
                          width="120">
-          <template slot-scope="scope"><img width="80"
-                 v-if="scope.row.productImgUrl!=''"
-                 :src=scope.row.SmartStorageProduct.productImgUrl /></template>
+
         </el-table-column>
         <el-table-column label="货名"
                          prop="SmartStorageProduct.productName"
@@ -152,6 +151,14 @@
       </el-table>
       <div class="dialog-footer"
            slot="footer">
+        <el-select v-model="linliaoren"
+                   placeholder="领料人">
+          <el-option v-for="item in options"
+                     :key="item.value"
+                     :label="item.label"
+                     :value="item.value">
+          </el-option>
+        </el-select>
         <el-button @click="closeDialog">取 消</el-button>
         <el-popover placement="top"
                     v-model="enterVisible"
@@ -197,11 +204,13 @@ export default {
       searchInfo: {
         name: '',
       },
+      options: [],
       listApi: getSmartStorageProductValidList,
       dialogFormVisible: false,
       orderDiglogVisible: false,
       enterVisible: false,
       orderCancelVisible: false,
+      linliaoren: '',
       cartData: [],
       orderData: [],
       formData: [],
@@ -285,7 +294,7 @@ export default {
       })
       let res
 
-      res = await createSmartStorageOrder({ fdata })
+      res = await createSmartStorageOrder({ userId: this.linliaoren, fdata })
 
       if (res.code == 0) {
         this.$message({
@@ -305,6 +314,15 @@ export default {
       await this.getTableData()
       this.tableData.forEach((item) => {
         item.orderNumber = 0
+      })
+      let res
+      this.options = []
+      res = await findSmartStorageOrder({ userId: 99999 })
+      res.data.groupUser.forEach((element) => {
+        this.options.push({
+          value: element.ID,
+          label: element.nickName,
+        })
       })
     },
   },

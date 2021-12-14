@@ -8,5 +8,6 @@ type SmartStorageOrderSearch struct {
 }
 
 type SmartStorageOrderListReq struct {
+	UserId                int                       `json:"userId" form:"UserId"`
 	SmartStorageOrderList []model.SmartStorageOrder `json:"fdata" form:"fdata"`
 }
