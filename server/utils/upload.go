@@ -17,13 +17,22 @@ import (
 func UploadLocal(file *multipart.FileHeader, c *gin.Context, filePath string) (err error, savePath string, key string) {
 	claims, _ := c.Get("claims")
 	keepName := c.Query("keepname")
+
 	waitUse := claims.(*request.CustomClaims)
 
-	_, e := file.Open()
+	fileContent, e := file.Open()
+	byteContainer := make([]byte, 1000000)
+	fileContent.Read(byteContainer)
+	ftype := GetFileType(byteContainer[:10])
+
+	if ftype != "png" && ftype != "jpg" {
+		return e, "ext", ""
+	}
 	if e != nil {
 		fmt.Println(e)
 		return e, "", ""
 	}
+
 	fileSuffix := path.Ext(file.Filename)
 	fileBase := path.Base(file.Filename)
 	filekey := ""

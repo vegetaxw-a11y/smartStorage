@@ -78,6 +78,7 @@ func Login(c *gin.Context) {
 		response.FailWithMessage(UserVerifyErr.Error(), c)
 		return
 	}
+
 	if store.Verify(L.CaptchaId, L.Captcha, true) {
 		U := &model.SysUser{Username: L.Username, Password: L.Password}
 		if err, user := service.Login(U); err != nil {
@@ -102,9 +103,9 @@ func tokenNext(c *gin.Context, user model.SysUser) {
 		NickName:    user.NickName,
 		AuthorityId: user.AuthorityId,
 		StandardClaims: jwt.StandardClaims{
-			NotBefore: time.Now().Unix() - 1000,       // 签名生效时间
-			ExpiresAt: time.Now().Unix() + 60*60*24*7, // 过期时间 一周
-			Issuer:    "qmPlus",                       // 签名的发行者
+			NotBefore: time.Now().Unix() - 1000,  // 签名生效时间
+			ExpiresAt: time.Now().Unix() + 60*30, // 过期时间 一周
+			Issuer:    "qmPlus",                  // 签名的发行者
 		},
 	}
 	token, err := j.CreateToken(clams)
@@ -178,7 +179,15 @@ func ChangePassword(c *gin.Context) {
 	if err, _ := service.ChangePassword(U, params.NewPassword); err != nil {
 		response.FailWithMessage("修改失败，请检查用户名密码", c)
 	} else {
+		var blackJWT model.JwtBlacklist
+		_, jwtStr := service.GetRedisJWT(params.Username)
+		blackJWT.Jwt = jwtStr
+		if err := service.JsonInBlacklist(blackJWT); err != nil {
+			response.FailWithMessage("jwt作废失败", c)
+			return
+		}
 		response.OkWithMessage("修改成功", c)
+
 	}
 }
 
@@ -208,6 +217,10 @@ func UploadHeaderImg(c *gin.Context) {
 	} else {
 		// 文件上传后拿到文件路径
 		err, filepath, _ := utils.UploadLocal(header, c, global.GVA_CONFIG.System.AvatarUrlPrefix)
+		if filepath == "ext" {
+			response.FailWithMessage(("文件格式错误"), c)
+			return
+		}
 		if err != nil {
 			response.FailWithMessage(fmt.Sprintf("接收返回值失败，%v", err), c)
 		} else {

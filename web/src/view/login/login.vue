@@ -30,7 +30,7 @@
           <el-form-item prop="password">
             <el-input :type="lock === 'lock' ? 'password' : 'text'"
                       placeholder="请输入密码"
-                      v-model="loginForm.password">
+                      v-model="password">
               <i :class="'el-input__icon el-icon-' + lock"
                  @click="changeLock"
                  slot="suffix"></i>
@@ -71,13 +71,14 @@
 <script>
 import { mapActions } from 'vuex'
 import { captcha } from '@/api/user'
+import md5 from 'js-md5'
 export default {
   name: 'Login',
   data() {
     const checkUsername = (rule, value, callback) => {
-      if (value.length < 5 || value.length > 12) {
-        // return callback(new Error('请输入正确的用户名'))
-        callback()
+      if (value.length < 3 || value.length > 12) {
+        return callback(new Error('请输入正确的用户名'))
+        // callback()
       } else {
         callback()
       }
@@ -93,6 +94,7 @@ export default {
     return {
       curYear: 0,
       lock: 'lock',
+      password: '',
       loginForm: {
         username: '',
         password: '',
@@ -114,6 +116,7 @@ export default {
   methods: {
     ...mapActions('user', ['LoginIn']),
     async login() {
+      this.loginForm.password = md5(this.password)
       await this.LoginIn(this.loginForm)
     },
     async submitForm() {
@@ -127,7 +130,9 @@ export default {
             message: '请正确填写登录信息',
             showClose: true,
           })
+
           this.loginVefify()
+
           return false
         }
       })

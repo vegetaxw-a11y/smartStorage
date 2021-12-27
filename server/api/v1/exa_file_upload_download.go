@@ -32,7 +32,10 @@ func UploadFile(c *gin.Context) {
 		// 文件上传后拿到文件路径
 
 		err, filePath, key := utils.UploadLocal(header, c, global.GVA_CONFIG.System.ImgUrlPrefix)
-
+		if filePath == "ext" {
+			response.FailWithMessage(("文件格式错误"), c)
+			return
+		}
 		if err != nil {
 			response.FailWithMessage(fmt.Sprintf("接收返回值失败，%v", err), c)
 		} else {

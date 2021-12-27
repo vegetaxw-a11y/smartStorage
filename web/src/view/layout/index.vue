@@ -130,6 +130,19 @@ import { changePassword } from '@/api/user'
 export default {
   name: 'Layout',
   data() {
+    var checkPass = (rule, value, callback) => {
+      setTimeout(() => {
+        var reg = /[A-Z]/
+        var reg2 = /\d/
+        if (!reg.test(value)) {
+          callback(new Error('必须包含大写字母'))
+        } else if (!reg2.test(value)) {
+          callback(new Error('必须包含数字'))
+        } else {
+          callback()
+        }
+      }, 100)
+    }
     return {
       show: false,
       isCollapse: false,
@@ -141,15 +154,31 @@ export default {
       rules: {
         password: [
           { required: true, message: '请输入密码', trigger: 'blur' },
-          { min: 6, message: '最少6个字符', trigger: 'blur' },
+          //{ min: 8, message: '最少8个字符', trigger: 'blur' },
+          {
+            pattern: /^(\w){8,12}$/,
+            message: '只能输入8-12个字母、数字、下划线',
+            trigger: 'blur',
+          },
+          { validator: checkPass, trigger: 'blur' },
         ],
         newPassword: [
           { required: true, message: '请输入新密码', trigger: 'blur' },
-          { min: 6, message: '最少6个字符', trigger: 'blur' },
+          {
+            pattern: /^(\w){8,12}$/,
+            message: '只能输入8-12个字母、数字、下划线',
+            trigger: 'blur',
+          },
+          { validator: checkPass, trigger: 'blur' },
         ],
         confirmPassword: [
           { required: true, message: '请输入确认密码', trigger: 'blur' },
-          { min: 6, message: '最少6个字符', trigger: 'blur' },
+          {
+            pattern: /^(\w){8,12}$/,
+            message: '只能输入8-12个字母、数字、下划线',
+            trigger: 'blur',
+          },
+          { validator: checkPass, trigger: 'blur' },
           {
             validator: (rule, value, callback) => {
               if (value !== this.pwdModify.newPassword) {

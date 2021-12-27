@@ -36,13 +36,13 @@ qiniu:
 
 # redis configuration
 redis:
-    addr: '127.0.0.1:6379'
+    addr: '192.168.31.139:6379'
     password: ''
     db: 0
 
 # system configuration
 system:
-    use-multipoint: false
+    use-multipoint: true
     env: 'public' # Change to "develop" to skip authentication for development mode
     addr: 8888
     db-type: 'mysql' # support mysql/sqlite

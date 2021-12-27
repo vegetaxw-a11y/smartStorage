@@ -1,6 +1,7 @@
 import { login } from '@/api/user'
 import { jsonInBlacklist } from '@/api/jwt'
 import router from '@/router/index'
+
 export const user = {
 	namespaced: true,
 	state: {
@@ -38,6 +39,7 @@ export const user = {
 			state.userInfo = { ...state.userInfo, ...userInfo }
 		},
 	},
+	methods: {},
 	actions: {
 		async LoginIn({ commit }, loginInfo) {
 			const res = await login(loginInfo)
