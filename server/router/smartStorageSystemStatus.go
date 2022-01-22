@@ -16,5 +16,7 @@ func InitSmartStorageSystemStatusRouter(Router *gin.RouterGroup) {
 		// SmartStorageSystemStatusRouter.PUT("updateSmartStorageSystemStatus", v1.UpdateSmartStorageSystemStatus)              // 更新SmartStorageSystemStatus
 		SmartStorageSystemStatusRouter.GET("findSmartStorageSystemStatus", v1.FindSmartStorageSystemStatus)       // 根据ID获取SmartStorageSystemStatus
 		SmartStorageSystemStatusRouter.GET("getSmartStorageSystemStatusList", v1.GetSmartStorageSystemStatusList) // 获取SmartStorageSystemStatus列表
+		SmartStorageSystemStatusRouter.POST("getStorageLog", v1.GetStorageLog)
+		SmartStorageSystemStatusRouter.POST("getStorageTaizhang", v1.GetStorageTaizhang) // 获取SmartStorageSystemStatus列表
 	}
 }

@@ -1,12 +1,16 @@
 package v1
 
 import (
+	"bufio"
 	"fmt"
 	"gin-vue-admin/global/response"
 	"gin-vue-admin/model"
 	"gin-vue-admin/model/request"
 	resp "gin-vue-admin/model/response"
 	"gin-vue-admin/service"
+	"os"
+	"strconv"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -58,7 +62,7 @@ func DeleteSmartStorageSystemStatus(c *gin.Context) {
 // @Router /ssss/deleteSmartStorageSystemStatusByIds [delete]
 func DeleteSmartStorageSystemStatusByIds(c *gin.Context) {
 	var IDS request.IdsReq
-    _ = c.ShouldBindJSON(&IDS)
+	_ = c.ShouldBindJSON(&IDS)
 	err := service.DeleteSmartStorageSystemStatusByIds(IDS)
 	if err != nil {
 		response.FailWithMessage(fmt.Sprintf("删除失败，%v", err), c)
@@ -127,4 +131,51 @@ func GetSmartStorageSystemStatusList(c *gin.Context) {
 			PageSize: pageInfo.PageSize,
 		}, c)
 	}
+}
+func GetStorageLog(c *gin.Context) {
+	_, orderList := service.GetAllPermitOrder()
+	// response.OkWithMessage("aa", c)
+	f, _ := os.Create("./storageLog.csv") //创建文件
+	w := bufio.NewWriter(f)               //创建新的 Writer 对象
+	// n4, _ := w.WriteString("bufferedn")
+	// fmt.Printf("写入 %d 个字节n", n4)
+
+	// defer f.Close()
+	w.WriteString("预定时间,订单号,货物ID,货物名称,预定人,预定数量\r\n")
+	for _, order := range orderList {
+		_, ssp := service.GetSmartStorageProductByProductId(order.ProductId)
+		_, ssu := service.GetUserByID(uint(order.UserId))
+		// enc := mahonia.NewEncoder("gbk")
+		w.WriteString((order.CreatedAt.Format("2006-01-02 15:04:05") + "," + order.OrderId + "," + order.ProductId + "," + ssp.ProductName + "," + ssu.NickName + "," + strconv.Itoa(order.OrderNumber) + "\r\n"))
+	}
+	w.Flush()
+	f.Close()
+	c.File("storageLog.csv")
+
+}
+
+func GetStorageTaizhang(c *gin.Context) {
+	_, taiList := service.GetTaizhang()
+	// response.OkWithMessage("aa", c)
+	f, _ := os.Create("./storageLog.csv") //创建文件
+	w := bufio.NewWriter(f)               //创建新的 Writer 对象
+	// n4, _ := w.WriteString("bufferedn")
+	// fmt.Printf("写入 %d 个字节n", n4)
+
+	// defer f.Close()
+	w.WriteString("变动时间,变动订单|原因,货物ID,货物名称,预定人,变动数量,变动前值\r\n")
+	for _, tai := range taiList {
+		_, sso := service.GetSmartStoragesOrderByOrderID(tai.OrderId)
+		var ssu model.SysUser
+		if len(sso) > 0 {
+			_, ssu = service.GetUserByID(uint(sso[0].UserId))
+		}
+
+		// enc := mahonia.NewEncoder("gbk")
+		w.WriteString((tai.CreatedAt.Format("2006-01-02 15:04:05") + "," + tai.OrderId + "," + tai.ProductId + "," + tai.ProductName + "," + ssu.NickName + "," + strconv.Itoa(tai.ProductNumber) + "," + strconv.Itoa(tai.PreNumber) + "\r\n"))
+	}
+	w.Flush()
+	f.Close()
+	c.File("storageLog.csv")
+
 }

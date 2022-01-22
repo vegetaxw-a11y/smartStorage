@@ -243,7 +243,15 @@ func GetAllOrderList(info request.SmartStorageOrderSearch, userId int) (err erro
 	}
 	return err, smartStorageOrders, total
 }
-
+func GetAllPermitOrder() (err error, smartStorageOrders []model.SmartStorageOrder) {
+	db := global.GVA_DB.Where("order_status = 0").Order(" order_id desc").Model(&model.SmartStorageOrder{})
+	for index, _ := range smartStorageOrders {
+		global.GVA_DB.Model(&smartStorageOrders[index]).Related(&smartStorageOrders[index].SmartStorageProduct, "SmartStorageProduct")
+		global.GVA_DB.Model(&smartStorageOrders[index]).Select("nick_name").Related(&smartStorageOrders[index].SysUser, "SysUser")
+	}
+	err = db.Find(&smartStorageOrders).Error
+	return err, smartStorageOrders
+}
 func GetMyOrderList(info request.SmartStorageOrderSearch, userid int) (err error, list interface{}, total int) {
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)

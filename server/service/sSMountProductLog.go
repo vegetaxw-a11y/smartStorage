@@ -35,7 +35,7 @@ func DeleteSSMountProductLog(sSMountProductLog model.SSMountProductLog) (err err
 // @return                    error
 
 func DeleteSSMountProductLogByIds(ids request.IdsReq) (err error) {
-	err = global.GVA_DB.Delete(&[]model.SSMountProductLog{},"id in (?)",ids.Ids).Error
+	err = global.GVA_DB.Delete(&[]model.SSMountProductLog{}, "id in (?)", ids.Ids).Error
 	return err
 }
 
@@ -71,11 +71,19 @@ func GetSSMountProductLog(id uint) (err error, sSMountProductLog model.SSMountPr
 func GetSSMountProductLogInfoList(info request.SSMountProductLogSearch) (err error, list interface{}, total int) {
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
-    // 创建db
+	// 创建db
 	db := global.GVA_DB.Model(&model.SSMountProductLog{})
-    var sSMountProductLogs []model.SSMountProductLog
-    // 如果有条件搜索 下方会自动创建搜索语句
+	var sSMountProductLogs []model.SSMountProductLog
+	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error
 	err = db.Limit(limit).Offset(offset).Find(&sSMountProductLogs).Error
 	return err, sSMountProductLogs, total
+}
+
+func GetTaizhang() (err error, sSMountProductLogs []model.SSMountProductLog) {
+
+	db := global.GVA_DB.Model(&model.SSMountProductLog{})
+
+	err = db.Order("created_at").Find(&sSMountProductLogs).Error
+	return err, sSMountProductLogs
 }

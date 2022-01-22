@@ -31,6 +31,10 @@
                        type="danger">批量删除</el-button>
           </el-popover>
         </el-form-item>
+        <el-form-item>
+          <el-button @click="downloadLog()"
+                     type="primary">打印台账</el-button>
+        </el-form-item>
       </el-form>
     </div>
     <el-table :data="tableData.filter(data => !searchInfo.productName || data.productName.toLowerCase().includes(searchInfo.productName.toLowerCase()))"
@@ -201,6 +205,7 @@ import {
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
 import { store } from '@/store/index'
+import axios from 'axios'
 const path = process.env.VUE_APP_BASE_API
 const token = store.getters['user/token']
 const user = store.getters['user/userInfo']
@@ -287,6 +292,38 @@ export default {
     },
   },
   methods: {
+    downloadLog() {
+      const formData = new FormData()
+      //附带token
+      formData.append('token', sessionStorage.getItem('token'))
+      //附带blob请求头
+      //也可以附带自己的参数
+      formData.append('responseType', 'blob')
+      axios({
+        method: 'post',
+        url: '/api/ssss/getStorageTaizhang',
+      }).then((res) => {
+        let blob = new Blob(['\ufeff' + res.data], {
+          //因为我实例传输的是csv格式的，按照需求改动
+          type: 'text/csv,charset=UTF-8',
+        })
+        let a = document.createElement('a')
+        // 兼容IE
+        if (!!window.ActiveXObject || 'ActiveXObject' in window) {
+          // IE
+          window.navigator.msSaveBlob(blob, '智能仓台账.csv')
+        } else {
+          // 非IE
+          a.setAttribute('download', '智能仓台账.csv')
+        }
+        //这边就是模拟个a标签，让他来点击，因为原版的a标签虽然可以实现，但是是为get方法，且不能携带token等信息
+        a.href = window.URL.createObjectURL(blob)
+        document.body.appendChild(a)
+        a.click()
+        URL.revokeObjectURL(a.href)
+        document.body.removeChild(a)
+      })
+    },
     updatefilelist(response) {
       this.formData.productImgUrl = response.data.file.url
     },

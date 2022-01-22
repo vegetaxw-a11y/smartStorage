@@ -1,12 +1,12 @@
 export const downloadImage = (imgsrc, name) => { //下载图片地址和图片名
-    var image = new Image();
-    image.setAttribute("crossOrigin", "anonymous");
-    image.onload = function() {
+    var file = new FileReader();
+    file.setAttribute("crossOrigin", "anonymous");
+    file.onload = function() {
         var canvas = document.createElement("canvas");
-        canvas.width = image.width;
-        canvas.height = image.height;
+        canvas.width = file.width;
+        canvas.height = file.height;
         var context = canvas.getContext("2d");
-        context.drawImage(image, 0, 0, image.width, image.height);
+        context.drawImage(file, 0, 0, file.width, file.height);
         var url = canvas.toDataURL("image/png"); //得到图片的base64编码数据
 
         var a = document.createElement("a"); // 生成一个a元素
@@ -15,5 +15,5 @@ export const downloadImage = (imgsrc, name) => { //下载图片地址和图片�
         a.href = url; // 将生成的URL设置为a.href属性
         a.dispatchEvent(event); // 触发a的单击事件
     };
-    image.src = imgsrc;
+    file.src = imgsrc;
 }

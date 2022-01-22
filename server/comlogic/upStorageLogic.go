@@ -135,6 +135,7 @@ func upUpdateCabinetProduct(com string, command []string) {
 		sspl.ProductName = ssp.ProductName
 		sspl.ProductNumber = diffNum
 		sspl.PreNumber = sscp.ProductNumber
+		sspl.OrderId = "admin"
 		service.CreateSSMountProductLog(sspl)
 
 		service.UpdateCabinetProduct(&sscp)
@@ -204,6 +205,7 @@ func upCheckCabinetProduct(com string, command []string) {
 			sspl.ProductName = ssp.ProductName
 			sspl.ProductNumber = diffNum
 			sspl.PreNumber = sscp.ProductNumber
+			sspl.OrderId = "error"
 			service.CreateSSMountProductLog(sspl)
 			//check it tmr
 			ssp.ProductNumber += diffNum
@@ -346,7 +348,7 @@ func checkPassWeight(com string, command []string) {
 
 			updateStorageByPassWeight(sspws)
 			updateOrderStatusByOrderId(sspws[0].OrderId)
-
+			insertNormalOrderInLog(sspws[0].OrderId)
 			service.TruncateSmartStorageCurrentOrder()
 			service.TruncateSmartStoragePassWeight()
 			service.SetSystemStatus(312)
@@ -383,5 +385,21 @@ func updateOrderStatusByOrderId(orderId string) {
 	for _, sso := range ssos {
 		sso.OrderStatus = 10
 		service.UpdateSmartStorageOrder(&sso)
+	}
+}
+
+func insertNormalOrderInLog(orderId string) {
+	_, ssos := service.GetSmartStoragesOrderByOrderID(orderId)
+	for _, sso := range ssos {
+		var sspl model.SSMountProductLog
+		sspl.CabinetId = 0
+		sspl.ProductId = sso.ProductId
+		_, ssp := service.GetSmartStorageProductByProductId(sso.ProductId)
+
+		sspl.ProductName = ssp.ProductName
+		sspl.ProductNumber = 0 - sso.OrderNumber
+		sspl.PreNumber = ssp.ProductNumber + sso.OrderNumber
+		sspl.OrderId = orderId
+		service.CreateSSMountProductLog(sspl)
 	}
 }

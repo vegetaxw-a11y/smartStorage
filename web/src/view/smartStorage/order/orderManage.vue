@@ -3,14 +3,18 @@
     <ssss></ssss>
     <div class="search-term">
       <el-form :inline="true"
-               :model="searchInfo"
                class="demo-form-inline">
         <el-form-item label="用户名">
           <el-input v-model="searchInfo"
                     placeholder="输入搜索的名称"></el-input>
         </el-form-item>
+        <el-form-item label="">
+          <el-button type="primary"
+                     @click="downloadFile()">下载通过申请名单</el-button>
+        </el-form-item>
 
       </el-form>
+
     </div>
     <el-table :data="tableData.filter(data => !searchInfo || data.SysUser.nickName.toLowerCase().includes(searchInfo.toLowerCase()))"
               border
@@ -119,6 +123,7 @@ import {
 import smartStorageSystemStatus from '@/view/userkit/smartStorageSystemStatusAdmin'
 import { formatTimeToStr } from '@/utils/data'
 import infoList from '@/components/mixins/infoList'
+import axios from 'axios'
 export default {
   name: 'orderManage',
   mixins: [infoList],
@@ -145,6 +150,38 @@ export default {
     },
   },
   methods: {
+    downloadFile() {
+      const formData = new FormData()
+      //附带token
+      formData.append('token', sessionStorage.getItem('token'))
+      //附带blob请求头
+      //也可以附带自己的参数
+      formData.append('responseType', 'blob')
+      axios({
+        method: 'post',
+        url: '/api/ssss/getStorageLog',
+      }).then((res) => {
+        let blob = new Blob(['\ufeff' + res.data], {
+          //因为我实例传输的是csv格式的，按照需求改动
+          type: 'text/csv,charset=UTF-8',
+        })
+        let a = document.createElement('a')
+        // 兼容IE
+        if (!!window.ActiveXObject || 'ActiveXObject' in window) {
+          // IE
+          window.navigator.msSaveBlob(blob, '预定名单.csv')
+        } else {
+          // 非IE
+          a.setAttribute('download', '预定名单.csv')
+        }
+        //这边就是模拟个a标签，让他来点击，因为原版的a标签虽然可以实现，但是是为get方法，且不能携带token等信息
+        a.href = window.URL.createObjectURL(blob)
+        document.body.appendChild(a)
+        a.click()
+        URL.revokeObjectURL(a.href)
+        document.body.removeChild(a)
+      })
+    },
     async deleteOrder(val) {
       let res
 

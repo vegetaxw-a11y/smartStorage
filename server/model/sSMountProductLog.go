@@ -13,6 +13,7 @@ type SSMountProductLog struct {
 	ProductName   string `json:"productName" form:"productName" gorm:"column:product_name;comment:'货物名称';type:varchar(2000)"`
 	ProductNumber int    `json:"productNumber" form:"productNumber" gorm:"column:product_number;comment:'货物变更';type:int(10)"`
 	PreNumber     int    `json:"preNumber" form:"preNumber" gorm:"column:pre_number;comment:'变更前值';type:int(10)"`
+	OrderId       string `json:"orderId" form:"orderId" gorm:"column:order_id;comment:'订单编号';type:varchar(255)"`
 }
 
 func (SSMountProductLog) TableName() string {
