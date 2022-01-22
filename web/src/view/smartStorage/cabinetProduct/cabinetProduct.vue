@@ -138,6 +138,7 @@
           <el-select v-model="formData.cabinetId"
                      placeholder="请选择货柜"
                      clearable
+                     filterable
                      :style="{width: '100%'}">
             <el-option v-for="(item, index) in cabinetIdOptions"
                        :key="index"
@@ -150,6 +151,7 @@
           <el-select v-model="formData.productId"
                      placeholder="请选择货品"
                      clearable
+                     filterable
                      :style="{width: '100%'}">
             <el-option v-for="(item, index) in productIdOptions"
                        :key="index"
@@ -408,8 +410,9 @@ export default {
           })
 
           if (productNumber >= 1000) {
-            this.$refs['elForm'].resetFields()
+            // this.$refs['elForm'].resetFields()
             this.formData.weight = 0
+            this.formData.productNumber = 0
             return
           }
           this.closeDialog()

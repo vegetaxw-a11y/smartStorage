@@ -111,3 +111,9 @@ func GetSmartStorageProductInfoValidList(info request.SmartStorageProductSearch)
 
 	return err, SmartStorageProductResponse, Totalnum1.Total
 }
+
+func GetCountProdNum(product_id string) int {
+	var sum_product int
+	global.GVA_DB.Raw("SELECT sum(product_number) as sum_product FROM smart_storage_cabinet_product WHERE product_id=?", product_id).Row().Scan(&sum_product)
+	return sum_product
+}

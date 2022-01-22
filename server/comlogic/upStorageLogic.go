@@ -136,11 +136,11 @@ func upUpdateCabinetProduct(com string, command []string) {
 		sspl.ProductNumber = diffNum
 		sspl.PreNumber = sscp.ProductNumber
 		service.CreateSSMountProductLog(sspl)
-		//check it tmr
-		ssp.ProductNumber += diffNum
-		service.UpdateSmartStorageProduct(&ssp)
 
 		service.UpdateCabinetProduct(&sscp)
+		product_sum := service.GetCountProdNum(sscp.ProductId)
+		ssp.ProductNumber = product_sum
+		service.UpdateSmartStorageProduct(&ssp)
 		SetLight(ssc.CabinetName, "30")
 		time.Sleep(time.Millisecond * 50)
 
@@ -155,12 +155,12 @@ func upPrepareCheckCabinetPruduct(com string, command []string) {
 	if status != "5a" && status != "31" {
 		return
 	}
-	shelf, _ := getCabinetAttr(command)
-	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
-	for _, ssc := range ssclist {
-		SetLight(ssc.CabinetName, "31")
-		time.Sleep(time.Millisecond * 50)
-	}
+	// shelf, _ := getCabinetAttr(command)
+	// _, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
+	// for _, ssc := range ssclist {
+	// 	SetLight(ssc.CabinetName, "31")
+	// 	time.Sleep(time.Millisecond * 50)
+	// }
 
 }
 
@@ -181,9 +181,11 @@ func upCheckCabinetProduct(com string, command []string) {
 		diffNum := newNum - sscp.ProductNumber
 
 		if diffNum == 0 {
-			SetLight(ssc.CabinetName, "30")
-			time.Sleep(time.Millisecond * 50)
+			// SetLight(ssc.CabinetName, "31")
+			// time.Sleep(time.Millisecond * 50)
 		} else {
+			SetLight(ssc.CabinetName, "31")
+			time.Sleep(time.Millisecond * 50)
 			service.SetSystemStatus(102)
 			miaoshu := ""
 			if diffNum > 0 {

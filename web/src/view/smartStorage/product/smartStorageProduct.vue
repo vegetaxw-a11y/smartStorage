@@ -43,7 +43,7 @@
       <el-table-column type="selection"
                        width="55"></el-table-column>
       <el-table-column label="日期"
-                       width="180">
+                       width="100">
         <template slot-scope="scope">{{scope.row.CreatedAt|formatDate}}</template>
       </el-table-column>
 

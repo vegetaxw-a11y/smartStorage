@@ -4,7 +4,9 @@ import (
 	_ "gin-vue-admin/docs"
 	"gin-vue-admin/global"
 	"gin-vue-admin/router"
+	"time"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -16,8 +18,17 @@ func Routers() *gin.Engine {
 	// Router.Use(middleware.LoadTls())  // 打开就能玩https了
 	global.GVA_LOG.Debug("use middleware logger")
 	// 跨域
-	// Router.Use(middleware.Cors())
-	// global.GVA_LOG.Debug("use middleware cors")
+	Router.Use(cors.New(cors.Config{
+		AllowOrigins:     []string{"http://192.168.1.88", "http://192.168.31.139", "http://23.47.41.30", "http://localhost:8080", "http://127.0.0.1:8080"},
+		AllowMethods:     []string{"*"},
+		AllowHeaders:     []string{"*", "x-requested-with", "Content-Type", "XFILENAME", "XFILECATEGORY", "XFILESIZE"},
+		ExposeHeaders:    []string{"*"},
+		AllowCredentials: true,
+
+		MaxAge: 12 * time.Hour,
+	}))
+
+	global.GVA_LOG.Debug("use middleware cors")
 	// Router.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	// global.GVA_LOG.Debug("register swagger handler")
 	// 方便统一添加路由组前缀 多服务器上线使用

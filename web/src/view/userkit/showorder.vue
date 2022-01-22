@@ -5,7 +5,7 @@
       <el-aside width="280px">
         <div><img src="@/assets/logo_login.png"
                id="logo"></div>
-        <div id="title">南通电网无人仓</div>
+        <div id="title">办公用品智能领用系统</div>
         <div id="title2">管理员电话 1338888888</div>
       </el-aside>
 
