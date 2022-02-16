@@ -136,8 +136,9 @@ func upUpdateCabinetProduct(com string, command []string) {
 		sspl.ProductNumber = diffNum
 		sspl.PreNumber = sscp.ProductNumber
 		sspl.OrderId = "admin"
-		service.CreateSSMountProductLog(sspl)
-
+		if diffNum != 0 {
+			service.CreateSSMountProductLog(sspl)
+		}
 		service.UpdateCabinetProduct(&sscp)
 		product_sum := service.GetCountProdNum(sscp.ProductId)
 		ssp.ProductNumber = product_sum

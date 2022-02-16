@@ -13,13 +13,13 @@ func EnterScanFaceID(scanID string) {
 
 	err, user := service.GetUserByScanID(scanID)
 	//管理员刷脸
-	if user.AuthorityId == "888" || user.AuthorityId == "1" {
+	if user.AuthorityId == "555" || user.AuthorityId == "1" {
 		//debug
 		// service.SetSystemStatus(201)
-		// OpenDoor(0)
-		// //
-		// //
-		// return
+		OpenDoor(0)
+		time.Sleep(time.Second * 3)
+		CloseDoor(0)
+		return
 
 	}
 	sysStatus := service.GetSystemStatus()

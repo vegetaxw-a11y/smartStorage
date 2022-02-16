@@ -179,12 +179,14 @@
                    @click="enterDialog(1001)">归零</el-button>
         <el-button type="danger"
                    @click="enterDialog(1000)">1KG校准</el-button>
+        <el-button type="danger"
+                   @click="enterDialog(-1)">称重(完成后需要取走货物)</el-button>
       </el-row>
       <div class="dialog-footer"
            slot="footer">
         <el-button @click="closeDialog">取 消</el-button>
         <el-button @click="enterDialog(-1)"
-                   type="primary">称重(完成后需要取走货物)</el-button>
+                   type="primary">确认</el-button>
       </div>
     </el-dialog>
   </div>
@@ -346,6 +348,8 @@ export default {
       this.formData = {
         cabinetId: null,
         productId: null,
+        weight: 0,
+        productNumber: 0,
         status: null,
       }
     },
@@ -376,6 +380,7 @@ export default {
           type: 'success',
           message: '更新成功',
         })
+        this.init()
       }
       this.getTableData()
     },
