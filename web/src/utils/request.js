@@ -3,7 +3,7 @@ import { Message, Loading } from 'element-ui'
 import { store } from '@/store/index'
 const service = axios.create({
 	baseURL: process.env.VUE_APP_BASE_API,
-	timeout: 10000,
+	timeout: 99000,
 })
 let acitveAxios = 0
 let loadingInstance

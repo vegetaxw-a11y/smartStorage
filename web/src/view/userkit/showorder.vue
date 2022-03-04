@@ -6,7 +6,7 @@
         <div><img src="@/assets/logo_login.png"
                id="logo"></div>
         <div id="title">办公用品智能领用系统</div>
-        <div id="title2">管理员电话 1338888888</div>
+        <div id="title2">管理员电话 264232</div>
       </el-aside>
 
       <el-container>
