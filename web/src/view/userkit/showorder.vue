@@ -75,7 +75,7 @@ export default {
       dialogFormVisible: false,
       visible: false,
       type: '',
-      pageAllSize: 10,
+      pageAllSize: 7,
       deleteVisible: false,
       multipleSelection: [],
       formData: {
