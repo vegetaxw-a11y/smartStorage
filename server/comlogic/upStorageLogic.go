@@ -344,7 +344,7 @@ func checkPassWeight(com string, command []string) {
 			setCurrentOrderLight("30")
 			CheckAllCabinet()
 			OpenDoor(0)
-			time.Sleep(time.Second * 3)
+			time.Sleep(time.Second * 10)
 			CloseDoor(0)
 
 			updateStorageByPassWeight(sspws)

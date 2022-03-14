@@ -15,9 +15,9 @@ func EnterScanFaceID(scanID string) {
 	//管理员刷脸
 	if user.AuthorityId == "555" || user.AuthorityId == "1" {
 		//debug
-		// service.SetSystemStatus(201)
+		service.SetSystemStatus(service.GetSystemStatus())
 		OpenDoor(0)
-		time.Sleep(time.Second * 3)
+		time.Sleep(time.Second * 6)
 		CloseDoor(0)
 		return
 
@@ -138,7 +138,7 @@ func UpExitDoor() {
 	} else if status == 201 || status == 101 { //防贼把101去掉
 
 		OpenDoor(0)
-		time.Sleep(time.Second * 3)
+		time.Sleep(time.Second * 6)
 		CloseDoor(0)
 	}
 
