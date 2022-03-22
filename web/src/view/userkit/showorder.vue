@@ -24,7 +24,7 @@
                     style="width: 100%"
                     tooltip-effect="dark">
 
-            <el-table-column label="订单编号"
+            <el-table-column label="编号"
                              prop="orderId"></el-table-column>
 
             <el-table-column label="用户名"
@@ -75,7 +75,7 @@ export default {
       dialogFormVisible: false,
       visible: false,
       type: '',
-      pageAllSize: 7,
+      pageAllSize: 6,
       deleteVisible: false,
       multipleSelection: [],
       formData: {
@@ -113,7 +113,7 @@ export default {
     DDDD() {
       setInterval(
         this.getNextPage, //刷新页面
-        6000
+        15000
       )
     }, //这就是 一分钟
     getNextPage() {

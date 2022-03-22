@@ -189,7 +189,7 @@ func GetSmartStorageOrderInfoById(info request.SmartStorageOrderSearch, userid i
 	for _, v := range user_list {
 		u_list = append(u_list, v.ID)
 	}
-	db := global.GVA_DB.Where("user_id IN (?) AND order_status != ?", u_list, "10").Order("updated_at desc, order_status").Model(&model.SmartStorageOrder{})
+	db := global.GVA_DB.Where("user_id IN (?) AND order_status != ?", u_list, "10").Order("id desc, order_status").Model(&model.SmartStorageOrder{})
 	// 创建db
 	//db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
 
@@ -222,13 +222,13 @@ func GetAllOrderList(info request.SmartStorageOrderSearch, userId int) (err erro
 		for _, v := range user_list {
 			u_list = append(u_list, v.ID)
 		}
-		db = global.GVA_DB.Where("user_id in (?) ", u_list).Order(" order_status,order_id desc").Model(&model.SmartStorageOrder{})
+		db = global.GVA_DB.Where("user_id in (?) ", u_list).Order(" order_status,order_id desc,id").Model(&model.SmartStorageOrder{})
 	} else if userId != 1 {
 
-		db = global.GVA_DB.Order(" locate(order_status,'1,-1,0,10'),created_at desc").Model(&model.SmartStorageOrder{})
+		db = global.GVA_DB.Order(" locate(order_status,'1,-1,0,10'),order_id desc,id").Model(&model.SmartStorageOrder{})
 	} else {
 
-		db = global.GVA_DB.Order(" order_status,created_at desc").Model(&model.SmartStorageOrder{})
+		db = global.GVA_DB.Order(" order_status,order_id desc,id").Model(&model.SmartStorageOrder{})
 	}
 	// 创建db
 	// db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
@@ -244,7 +244,7 @@ func GetAllOrderList(info request.SmartStorageOrderSearch, userId int) (err erro
 	return err, smartStorageOrders, total
 }
 func GetAllPermitOrder() (err error, smartStorageOrders []model.SmartStorageOrder) {
-	db := global.GVA_DB.Where("order_status = 0").Order(" order_id desc").Model(&model.SmartStorageOrder{})
+	db := global.GVA_DB.Where("order_status = 0").Order(" order_id desc,id").Model(&model.SmartStorageOrder{})
 	for index, _ := range smartStorageOrders {
 		global.GVA_DB.Model(&smartStorageOrders[index]).Related(&smartStorageOrders[index].SmartStorageProduct, "SmartStorageProduct")
 		global.GVA_DB.Model(&smartStorageOrders[index]).Select("nick_name").Related(&smartStorageOrders[index].SysUser, "SysUser")
@@ -256,7 +256,7 @@ func GetMyOrderList(info request.SmartStorageOrderSearch, userid int) (err error
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
 	var smartStorageOrders []model.SmartStorageOrder
-	db := global.GVA_DB.Where("user_id = ?", userid).Order(" order_status,created_at desc").Model(&model.SmartStorageOrder{})
+	db := global.GVA_DB.Where("user_id = ?", userid).Order(" order_status,order_id desc,id").Model(&model.SmartStorageOrder{})
 	// 创建db
 	//db = global.GVA_DB.Model(&smartStorageOrders).Related(&SmartStorageOrder.SmartStorageProduct, "SmartStorageProduct")
 

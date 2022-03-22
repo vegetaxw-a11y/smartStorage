@@ -1,7 +1,7 @@
 <template>
   <div>
 
-    <el-table :data="tableData"
+    <el-table :data="tableDataSS"
               @selection-change="handleSelectionChange"
               border
               ref="multipleTable"
@@ -43,6 +43,7 @@ export default {
   data() {
     return {
       listApi: getSmartStorageSystemStatusList,
+      
       dialogFormVisible: false,
       visible: false,
       type: '',
@@ -52,6 +53,11 @@ export default {
       formData: {
         systemStatus: null,
       },
+      tableDataSS: null,
+      searchInfoSS: {},
+      pageSS: 1,
+      pageSizeSS: 10,
+      totalSS: null,
     }
   },
   filters: {
@@ -87,7 +93,7 @@ export default {
     onSubmit() {
       this.page = 1
       this.pageSize = 10
-      this.getTableData()
+      this.getTableDataSS()
     },
     handleSelectionChange(val) {
       this.multipleSelection = val
@@ -105,7 +111,7 @@ export default {
           message: '删除成功',
         })
         this.deleteVisible = false
-        this.getTableData()
+        this.getTableDataSS()
       }
     },
     async updateSmartStorageSystemStatus(row) {
@@ -130,8 +136,22 @@ export default {
           type: 'success',
           message: '删除成功',
         })
-        this.getTableData()
+        this.getTableDataSS()
       }
+    },
+    async getTableDataSS(
+      page = this.pageSS,
+      pageSize = this.pageSS
+    ) {
+      const table = await getSmartStorageSystemStatusList({
+        page,
+        pageSize,
+        ...this.searchInfoSS,
+      })
+      this.tableDataSS = table.data.list
+      this.totalSS = table.data.total
+      this.pageSS = table.data.page
+      this.pageSizeSS = table.data.pageSize
     },
     async enterDialog() {
       let res
@@ -152,7 +172,7 @@ export default {
           message: '创建/更改成功',
         })
         this.closeDialog()
-        this.getTableData()
+        this.getTableDataSS()
       }
     },
     openDialog() {
@@ -161,7 +181,7 @@ export default {
     },
   },
   created() {
-    this.getTableData()
+    this.getTableDataSS()
 
     this.DDDD()
   },

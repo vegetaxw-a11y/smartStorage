@@ -31,3 +31,4 @@ server/fileDir/
 server/__debug_bin
 server/.vscode/launch.json
 server/gvadmin
+server/config.yaml

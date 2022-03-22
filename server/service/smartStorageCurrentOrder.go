@@ -5,6 +5,7 @@ import (
 	"gin-vue-admin/model"
 	"gin-vue-admin/model/request"
 	"gin-vue-admin/model/response"
+	"strconv"
 )
 
 // @title    CreateSmartStorageCurrentOrder
@@ -86,7 +87,10 @@ func GetSmartStorageCurrentOrderInfoList(info request.SmartStorageCurrentOrderSe
 	var smartStorageCurrentOrders []response.ResCurrentOrder
 	// 如果有条件搜索 下方会自动创建搜索语句
 	err = db.Count(&total).Error
-	err = db.Limit(limit).Offset(offset).Select("`smart_storage_current_order`.*,nick_name").Joins("LEFT JOIN sys_users ON sys_users.id=smart_storage_current_order.user_id").Find(&smartStorageCurrentOrders).Error
+	err = db.Limit(limit).Offset(offset).Select("`smart_storage_current_order`.*,nick_name").Joins("LEFT JOIN sys_users ON sys_users.id=smart_storage_current_order.user_id ").Order("smart_storage_current_order.id,smart_storage_current_order.cabinet_list").Find(&smartStorageCurrentOrders).Error
+	for i, _ := range smartStorageCurrentOrders {
+		smartStorageCurrentOrders[i].OrderId = strconv.Itoa(offset + i + 1)
+	}
 	return err, smartStorageCurrentOrders, total
 }
 

@@ -16,6 +16,7 @@
 
       </el-form>
     </div>
+    <el-row>
     <el-table :data="tableData.filter(data => !searchInfo.searchTxt || data.SmartStorageProduct.productName.toLowerCase().includes(searchInfo.searchTxt.toLowerCase()))"
               border
               ref="
@@ -56,11 +57,13 @@
                    @size-change="handleSizeChange"
                    layout="total, sizes, prev, pager, next, jumper">
     </el-pagination>
+     </el-row>
     <el-row>
       <el-col :span="24">货物低报警</el-col>
     </el-row>
-
-    <el-table :data="tableDataProduct"
+<el-row>
+  <el-col :span="24">
+      <el-table :data="tableDataProduct"
               border
               ref="
               multipleTable"
@@ -90,6 +93,9 @@
                    @size-change="handleSizeChangeProduct"
                    layout="total, sizes, prev, pager, next, jumper">
     </el-pagination>
+  </el-col>
+</el-row>
+    
   </div>
 </template>
 <script>
@@ -119,11 +125,14 @@ export default {
     return {
       listApi: getMyOrderList,
       orderCancelVisible: [],
-      tableDataProduct: null,
+      
       searchInfo: { searchTxt: '' },
+      tableDataProduct: null,
       searchInfoProduct: {},
+      page:1,
+      pageSize:10,
       pageProduct: 1,
-      pageSizeProduct: 10,
+      pageSizeProduct: 100,
       totalProduct: null,
     }
   },
@@ -141,11 +150,11 @@ export default {
   methods: {
     handleSizeChangeProduct(val) {
       this.pageSizeProduct = val
-      this.getTableData()
+      this.getTableDataProduct()
     },
     handleCurrentChangeProduct(val) {
       this.pageProduct = val
-      this.getTableData()
+      this.getTableDataProduct()
     },
     async fixOrder(val) {
       let res

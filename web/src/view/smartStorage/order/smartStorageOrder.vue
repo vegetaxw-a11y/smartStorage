@@ -310,6 +310,7 @@ export default {
     openCartDialog() {
       this.dialogFormVisible = true
     },
+    
     async init() {
       await this.getTableData()
       this.tableData.forEach((item) => {
