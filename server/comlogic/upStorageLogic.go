@@ -17,7 +17,10 @@ func upSetZero(com string, command []string) {
 	}
 
 	shelf, box := getCabinetAttr(command)
-	_, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	errC, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	if errC != nil {
+		return
+	}
 	sscp.ProductNumber = 0
 	sscp.Weight = 0
 	service.UpdateCabinetProduct(&sscp)
@@ -60,7 +63,10 @@ func upSetFirstProd(com string, command []string) {
 	weight := hexstringToNumber(weightString)
 
 	singleWeight := weight / prodNum
-	_, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	errC, sscp := service.GetCabinetProductByCabinetName(com + "-" + shelf + "-" + box)
+	if errC != nil {
+		return
+	}
 	sscp.ProductNumber = 0
 	sscp.Weight = singleWeight
 	service.UpdateCabinetProduct(&sscp)
@@ -122,7 +128,10 @@ func upUpdateCabinetProduct(com string, command []string) {
 	shelf, _ := getCabinetAttr(command)
 	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
 	for _, ssc := range ssclist {
-		_, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
+		errC, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
+		if errC != nil {
+			continue
+		}
 		boxNumStr := strings.Split(ssc.CabinetName, "-")[2]
 		newNum := getBoxNumFromCommand(boxNumStr, command)
 		diffNum := newNum - sscp.ProductNumber
@@ -177,7 +186,10 @@ func upCheckCabinetProduct(com string, command []string) {
 	_, ssclist, _ := service.GetSmartStorageCabinetListByShelf(com, shelf)
 
 	for _, ssc := range ssclist {
-		_, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
+		errC, sscp := service.GetCabinetProductByCabinetName(ssc.CabinetName)
+		if errC != nil {
+			continue
+		}
 		boxNumStr := strings.Split(ssc.CabinetName, "-")[2]
 		newNum := getBoxNumFromCommand(boxNumStr, command)
 		diffNum := newNum - sscp.ProductNumber
@@ -370,7 +382,10 @@ func checkPassWeight(com string, command []string) {
 
 func updateStorageByPassWeight(sspws []model.SmartStoragePassWeight) {
 	for _, sspw := range sspws {
-		_, sscp := service.GetCabinetProductByCabinetId(sspw.CabinetId)
+		errC, sscp := service.GetCabinetProductByCabinetId(sspw.CabinetId)
+		if errC != nil {
+			continue
+		}
 		preNumber := sscp.ProductNumber
 		sscp.ProductNumber = sspw.ProductNewNumber
 		service.UpdateCabinetProduct(&sscp)

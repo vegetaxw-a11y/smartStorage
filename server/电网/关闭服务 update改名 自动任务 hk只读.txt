@@ -1,0 +1,8 @@
+192.168.1.88
+
+set GOARCH="…"(amd,arm)
+set GOOS="…"(windows,linux)
+
+set GOARCH=amd64
+set GOOS=linux
+go build -o gvadmin
