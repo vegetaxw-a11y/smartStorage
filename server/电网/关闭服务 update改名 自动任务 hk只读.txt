@@ -6,3 +6,9 @@ set GOOS="…"(windows,linux)
 set GOARCH=amd64
 set GOOS=linux
 go build -o gvadmin
+
+在smart.sh中
+systemctl start docker
+docker run -itd -p 3306:3306 -v /home/ntdianwang/smartStorage/smartdb/mysql:/var/lib/mysql  smartdb:v1
+sleep 30
+docker run -itd -p 80:80 -v /home/ntdianwang/smartStorage/smartdb/filedir:/app/filedir smart:v9

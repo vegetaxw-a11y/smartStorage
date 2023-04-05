@@ -37,6 +37,7 @@ func DBTables() {
 		model.HkScan{},
 		model.SmartStorageSystemStatusList{},
 		model.SSMountProductLog{},
+		model.BankOperationLogs{},
 	)
 	global.GVA_LOG.Debug("register table success")
 }

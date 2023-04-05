@@ -44,9 +44,13 @@ func upCheckCabinetWeight(com string, command []string) {
 	}
 	if !(sscp.Weight*sscp.ProductNumber < weight+10 && sscp.Weight*sscp.ProductNumber > weight-10) {
 		service.SetSystemStatus(102)
-
+		if service.GetSystemComments() == "" {
+			service.InsertLog("取货数量错误：开始记录")
+		}
 		service.SetSystemComments(service.GetSystemComments() + " " + shelf + "-" + box + "货物数量错误\n")
+		service.InsertLog(shelf + "-" + box + "货物数量错误")
 	}
+
 }
 
 //初始化第一批物品
@@ -207,7 +211,11 @@ func upCheckCabinetProduct(com string, command []string) {
 			} else {
 				miaoshu = "少"
 			}
+			if service.GetSystemComments() == "" {
+				service.InsertLog("取货完成后错误:开始记录")
+			}
 			service.SetSystemComments(service.GetSystemComments() + "  " + strings.ReplaceAll(ssc.CabinetName, "COM1-", "") + miaoshu + strconv.Itoa(int(math.Abs(float64(diffNum)))) + "  ")
+			service.InsertLog(strings.ReplaceAll(ssc.CabinetName, "COM1-", "") + miaoshu + strconv.Itoa(int(math.Abs(float64(diffNum)))) + "  ")
 
 			sscp.ProductNumber = newNum
 			var sspl model.SSMountProductLog
@@ -228,9 +236,15 @@ func upCheckCabinetProduct(com string, command []string) {
 		}
 
 	}
-	if service.GetSystemStatus() == 312 {
+	targetStatus := 312 + service.GetMaxShelfNumber()
+	currentStatus := service.GetSystemStatus()
+	if currentStatus >= 312 {
+		service.SetSystemStatus(currentStatus + 1)
+	}
+	if service.GetSystemStatus() == targetStatus {
 		service.SetSystemStatus(101)
 		service.SetSystemComments("")
+		service.InsertLog("全部完成本次取货")
 	}
 
 }
@@ -349,10 +363,12 @@ func checkPassWeight(com string, command []string) {
 
 		}
 		service.SetSystemComments(Comments)
+		service.InsertLog(sspws[0].OrderId + " " + Comments)
 
 		if canPass {
 			service.SetSystemStatus(311)
 			service.SetSystemComments("")
+			service.InsertLog(sspws[0].OrderId + " " + "取货完成")
 			setCurrentOrderLight("30")
 			CheckAllCabinet()
 			OpenDoor(0)

@@ -19,7 +19,7 @@ func Routers() *gin.Engine {
 	global.GVA_LOG.Debug("use middleware logger")
 	// 跨域
 	Router.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://192.168.1.88", "http://192.168.31.139", "http://23.47.41.30", "http://localhost:8080", "http://127.0.0.1:8080"},
+		AllowOrigins:     []string{"*"},
 		AllowMethods:     []string{"*"},
 		AllowHeaders:     []string{"*", "x-requested-with", "Content-Type", "XFILENAME", "XFILECATEGORY", "XFILESIZE"},
 		ExposeHeaders:    []string{"*"},
@@ -63,6 +63,7 @@ func Routers() *gin.Engine {
 	router.InitHkScanRouter(ApiGroup)                   //海康
 	router.InitSmartStorageSystemStatusListRouter(ApiGroup)
 	router.InitSSMountProductLogRouter(ApiGroup)
+	router.InitBankOperationLogsRouter(ApiGroup)
 	global.GVA_LOG.Info("router register success")
 	return Router
 }

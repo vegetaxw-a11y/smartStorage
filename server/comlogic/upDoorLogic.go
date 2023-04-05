@@ -110,7 +110,10 @@ func OutDoorReboot() {
 	service.TruncateSmartStorageCurrentOrder()
 	service.TruncateSmartStoragePassWeight()
 	service.SetSystemStatus(101)
+
 	service.SetSystemComments("")
+	service.InsertLog("门外超时重启")
+
 }
 func allShelfSendInit() {
 

@@ -55,7 +55,8 @@
                        sortable
                        prop="orderedNumber"
                        width="120"></el-table-column>
-      <el-table-column label="预定数量">
+      <el-table-column label="预定数量"
+                       width="210">
 
         <template slot-scope="scope">
           <el-input-number placeholder="计数器"
@@ -310,7 +311,7 @@ export default {
     openCartDialog() {
       this.dialogFormVisible = true
     },
-    
+
     async init() {
       await this.getTableData()
       this.tableData.forEach((item) => {
